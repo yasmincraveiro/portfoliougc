@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yasmin Craveiro · Portfólio UGC</title>
+<meta name="description" content="Portfólio UGC de Yasmin Craveiro: vídeos que vendem, do gancho ao CTA, para marcas de beleza, skincare, moda, fitness, maternidade, pet e tech.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Serif+Display:ital@0;1&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Paleta Terracota Elegante */
+  :root{
+    --off:#F6F1EA; --areia:#E3D3C1; --papel:#FFFDF9;
+    --terra:#B5603F; --vinho:#5C2E35; --choc:#3B2A24; --rosa:#FF4F8B;
+    --texto:#3B2A24; --suave:#6E5A50;
+    --serif:'DM Serif Display', Georgia, serif;
+    --sans:'Montserrat', system-ui, sans-serif;
+    --mao:'Caveat', cursive;
+    --raio:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--texto);background:var(--off);line-height:1.6;overflow-x:hidden;
+    background-image:radial-gradient(rgba(59,42,36,.07) 1px, transparent 1px);background-size:22px 22px}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--terra);outline-offset:3px;border-radius:6px}
+  .wrap{width:min(1120px,92%);margin:0 auto}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+  /* Menu */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(246,241,234,.92);backdrop-filter:blur(8px);border-bottom:2px dashed var(--areia)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-family:var(--serif);font-size:1.35rem;text-decoration:none;color:var(--choc)}
+  .logo em{color:var(--terra)}
+  .links{display:flex;gap:26px;list-style:none;align-items:center}
+  .links a{text-decoration:none;font-size:.9rem;font-weight:500}
+  .links a:hover{color:var(--terra)}
+  .btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:700;font-size:.92rem;text-decoration:none;border:2px solid var(--terra);cursor:pointer;font-family:var(--sans);transition:transform .2s, background .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-p{background:var(--terra);color:#fff}
+  .btn-p:hover{background:var(--vinho);border-color:var(--vinho)}
+  .btn-s{background:var(--papel);color:var(--choc);border-color:var(--choc)}
+  .links .btn{padding:10px 20px;color:#fff}
+  .burger{display:none;background:none;border:0;cursor:pointer;width:44px;height:44px}
+  .burger span{display:block;width:24px;height:2px;background:var(--choc);margin:5px auto;transition:.3s}
+
+  section{padding:96px 0}
+  .chip{display:inline-block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--vinho);border:1.5px dashed var(--vinho);border-radius:999px;padding:5px 14px;margin-bottom:14px}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.5vw,3rem);line-height:1.1;color:var(--choc);margin-bottom:14px}
+  h2 em, h1 em, .frase em{color:var(--terra)}
+  .lead{color:var(--suave);max-width:620px;margin-bottom:40px}
+  .card{background:var(--papel);border:2px dashed var(--areia);border-radius:var(--raio)}
+
+  /* Capa */
+  .hero{padding-top:130px;padding-bottom:40px}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.8rem,7vw,5.2rem);line-height:1;color:var(--choc)}
+  .frase{font-family:var(--serif);font-size:clamp(1.6rem,3.2vw,2.3rem);line-height:1.15;margin:14px 0 16px}
+  .hero p.desc{color:var(--suave);max-width:470px;margin-bottom:28px}
+  .ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .mini{display:flex;gap:36px;margin-top:34px;flex-wrap:wrap}
+  .mini strong{display:block;font-family:var(--serif);font-size:2rem;font-weight:400;color:var(--choc);line-height:1}
+  .mini span{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--suave)}
+  .foto{position:relative;padding:16px 16px 12px;transform:rotate(1.5deg)}
+  /* FOTO DA CAPA: troque o .ph por <img src="sua-foto.jpg" alt="Yasmin Craveiro gravando um vídeo"> */
+  .ph{border-radius:14px;background:linear-gradient(160deg,var(--areia),#C9A98F);display:flex;align-items:flex-end;padding:12px;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(59,42,36,.7)}
+  .ph.r45{aspect-ratio:4/5}
+  .ph.r916{aspect-ratio:9/16}
+  .foto .leg{font-family:var(--mao);font-size:1.4rem;text-align:center;margin-top:6px;color:var(--vinho)}
+  .selo{position:absolute;top:-22px;right:-18px;width:104px;height:104px;border-radius:50%;background:var(--rosa);color:var(--choc);display:grid;place-items:center;text-align:center;font-weight:700;font-size:.82rem;line-height:1.15;transform:rotate(12deg);outline:2px dashed var(--choc);outline-offset:-8px;box-shadow:0 8px 20px rgba(59,42,36,.18)}
+  .selo b{display:block;font-family:var(--serif);font-weight:400;font-size:1.6rem}
+
+  /* Carimbos */
+  .carimbos{padding:46px 0 30px;border-top:2px dashed var(--areia);border-bottom:2px dashed var(--areia);margin-top:60px}
+  .carimbos h3{font-family:var(--mao);font-size:1.6rem;color:var(--vinho);text-align:center;margin-bottom:22px;font-weight:700}
+  .stamps{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;justify-items:center}
+  .stamp{width:104px;height:104px;border-radius:50%;border:2px dashed var(--terra);display:grid;place-items:center;text-align:center;font-size:.72rem;font-weight:700;color:var(--choc);padding:10px;line-height:1.2;background:var(--papel)}
+  .faixa{overflow:hidden;margin-top:28px;white-space:nowrap;font-size:.8rem;color:var(--suave)}
+  .faixa-in{display:inline-block;animation:corre 90s linear infinite}
+  .faixa-in span{margin:0 14px}
+  .faixa-in span::before{content:"✦ ";color:var(--terra)}
+  @keyframes corre{to{transform:translateX(-50%)}}
+
+  /* Sobre */
+  .sobre-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}
+  .sobre-grid .card{padding:34px}
+  .sobre-grid .foto{transform:rotate(-1.5deg)}
+  .sobre-txt p{margin-bottom:14px}
+  .promessas{list-style:none;margin:20px 0}
+  .promessas li{padding-left:30px;position:relative;margin-bottom:8px;font-weight:500}
+  .promessas li::before{content:"✓";position:absolute;left:0;color:#fff;background:var(--terra);width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.7rem;top:3px}
+  .assina{font-family:var(--mao);font-size:1.9rem;color:var(--vinho)}
+
+  /* Destaques */
+  .dest{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .vid{display:block;text-decoration:none;padding:14px;transition:transform .25s}
+  .vid:hover{transform:translateY(-6px) rotate(-.5deg)}
+  .vid .ph{position:relative;background:linear-gradient(170deg,#C9A98F,var(--vinho));color:rgba(255,255,255,.8)}
+  .play{position:absolute;inset:0;margin:auto;width:66px;height:66px;border-radius:50%;background:var(--papel);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .play::after{content:"";border-left:18px solid var(--rosa);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+  .vid .num{font-family:var(--serif);font-size:2.3rem;color:var(--terra);line-height:1;margin-top:16px}
+  .vid .rot{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--suave)}
+  .vid h3{font-size:1.02rem;margin-top:10px;color:var(--choc)}
+  .vid p{font-size:.88rem;color:var(--suave)}
+
+  /* Trabalhos */
+  .filtros{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+  .filtros button{font-family:var(--sans);font-weight:600;font-size:.85rem;padding:9px 18px;border-radius:999px;border:2px dashed var(--areia);background:var(--papel);color:var(--choc);cursor:pointer;text-transform:capitalize}
+  .filtros button[aria-pressed="true"]{background:var(--choc);color:var(--off);border-style:solid;border-color:var(--choc)}
+  .galeria{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .trab{padding:12px;text-decoration:none;display:block}
+  .trab .ph{background:linear-gradient(165deg,var(--areia),var(--terra));color:rgba(255,255,255,.85)}
+  .trab h3{font-size:.95rem;margin-top:10px}
+  .trab span{font-size:.75rem;color:var(--terra);font-weight:600;text-transform:capitalize}
+
+  /* Serviços */
+  .serv{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .serv .card{padding:28px}
+  .serv .n{font-family:var(--mao);font-size:2rem;color:var(--terra);font-weight:700}
+  .serv h3{font-family:var(--serif);font-weight:400;font-size:1.4rem;color:var(--choc);margin:4px 0 8px}
+  .serv p{font-size:.92rem;color:var(--suave)}
+
+  /* Números e depoimentos */
+  .metricas{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:44px}
+  .metricas .card{padding:26px;text-align:center}
+  .metricas strong{display:block;font-family:var(--serif);font-weight:400;font-size:2.8rem;color:var(--choc);line-height:1}
+  .metricas span{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--suave)}
+  .sub{font-family:var(--mao);font-size:1.7rem;color:var(--vinho);margin:10px 0 16px;font-weight:700}
+  .result{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:44px}
+  .result .card{padding:26px}
+  .result b{display:block;font-family:var(--serif);font-weight:400;font-size:1.5rem;color:var(--terra);line-height:1.15;margin-bottom:8px}
+  .result p{font-size:.9rem;color:var(--suave)}
+  .depo{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .depo .card{padding:26px}
+  .depo blockquote{font-size:.98rem;margin-bottom:14px}
+  .depo cite{font-style:normal;font-weight:700;font-size:.88rem}
+  .depo cite small{display:block;font-weight:500;color:var(--suave)}
+
+  /* Contato */
+  .contato-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  form.card{padding:30px;display:grid;gap:14px}
+  label{font-size:.82rem;font-weight:600;display:grid;gap:6px}
+  input,textarea{font-family:var(--sans);font-size:1rem;padding:12px 14px;border-radius:12px;border:2px dashed var(--areia);background:var(--off);color:var(--choc);width:100%}
+  textarea{min-height:120px;resize:vertical}
+  input:focus,textarea:focus{border-color:var(--terra);border-style:solid;outline:none}
+  .canais{display:grid;gap:12px;margin-top:24px}
+  .canal{display:flex;align-items:center;gap:14px;padding:16px 20px;text-decoration:none;font-weight:600}
+  .canal i{font-style:normal;width:38px;height:38px;border-radius:50%;background:var(--areia);display:grid;place-items:center}
+  .ok{display:none;padding:30px;text-align:center}
+  .ok.on{display:block}
+  .ok b{font-family:var(--serif);font-weight:400;font-size:1.8rem;display:block;color:var(--choc)}
+
+  footer{border-top:2px dashed var(--areia);padding:34px 0;font-size:.88rem}
+  .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+  .foot nav{display:flex;gap:18px}
+
+  /* Card de captura */
+  .modal{position:fixed;inset:0;background:rgba(59,42,36,.6);display:none;place-items:center;z-index:100;padding:20px}
+  .modal.on{display:grid}
+  .modal .card{max-width:420px;width:100%;padding:34px;position:relative;border-color:var(--terra)}
+  .modal h2{font-size:1.9rem}
+  .modal form{display:grid;gap:12px;margin-top:14px}
+  .fechar{position:absolute;top:10px;right:12px;background:none;border:0;font-size:1.6rem;cursor:pointer;width:40px;height:40px;color:var(--choc)}
+
+  /* Animação de entrada */
+  .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .rv{opacity:1;transform:none;transition:none}
+    .faixa-in{animation:none}
+    .vid:hover,.btn:hover{transform:none}
+  }
+
+  /* Celular */
+  @media (max-width:900px){
+    .links{position:fixed;top:68px;left:0;right:0;flex-direction:column;background:var(--off);padding:24px;gap:18px;border-bottom:2px dashed var(--areia);display:none}
+    .links.on{display:flex}
+    .burger{display:block}
+    .hero-grid,.sobre-grid,.contato-grid{grid-template-columns:1fr}
+    .foto{max-width:360px;margin:20px auto 0}
+    .stamps{grid-template-columns:repeat(3,1fr)}
+    .dest,.serv,.result,.depo{grid-template-columns:1fr}
+    .dest{max-width:380px;margin:0 auto}
+    .galeria{grid-template-columns:repeat(2,1fr)}
+    .metricas{grid-template-columns:repeat(2,1fr)}
+    section{padding:70px 0}
+  }
+  @media (max-width:420px){
+    .stamp{width:88px;height:88px;font-size:.64rem}
+    .mini{gap:22px}
+    .selo{width:88px;height:88px;right:-6px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#topo" class="logo">Yasmin <em>Craveiro</em></a>
+    <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul class="links" id="menu">
+      <li><a href="#sobre">sobre</a></li>
+      <li><a href="#destaques">destaques</a></li>
+      <li><a href="#trabalhos">trabalhos</a></li>
+      <li><a href="#servicos">serviços</a></li>
+      <li><a href="#numeros">números</a></li>
+      <li><a href="#contato" class="btn btn-p">contato</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="topo">
+
+  <!-- 1. CAPA -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="rv">
+        <span class="chip">UGC Creator · Rio de Janeiro</span>
+        <h1>Yasmin Craveiro</h1>
+        <p class="frase">Criando vídeos que <em>vendem</em></p>
+        <p class="desc">Do gancho ao CTA, cada cena pensada para fazer o cliente parar, assistir e comprar.</p>
+        <div class="ctas">
+          <a href="#contato" class="btn btn-p">Falar comigo</a>
+          <a href="#destaques" class="btn btn-s">Ver os trabalhos</a>
+        </div>
+        <div class="mini" id="miniNums"></div>
+      </div>
+      <div class="foto card rv">
+        <div class="selo" aria-label="Mais de 68 campanhas"><span><b>+68</b>campanhas</span></div>
+        <!-- FOTO DA CAPA: troque esta div por <img src="foto-capa.jpg" alt="Yasmin Craveiro"> -->
+        <div class="ph r45" role="img" aria-label="Foto da Yasmin Craveiro">foto da creator 4:5</div>
+        <p class="leg">prazer, sou a Yas</p>
+      </div>
+    </div>
+
+    <div class="wrap carimbos rv">
+      <h3>marcas que já carimbaram meu cartão</h3>
+      <div class="stamps" id="stamps"></div>
+      <div class="faixa" aria-label="Todas as marcas atendidas"><div class="faixa-in" id="faixa"></div></div>
+    </div>
+  </section>
+
+  <!-- 2. SOBRE MIM -->
+  <section id="sobre">
+    <div class="wrap">
+      <span class="chip">carimbo 01</span>
+      <h2>Sobre <em>mim</em></h2>
+      <div class="sobre-grid">
+        <div class="foto card rv">
+          <!-- FOTO DO SOBRE: troque esta div por <img src="foto-sobre.jpg" alt="Yasmin Craveiro em casa"> -->
+          <div class="ph r45" role="img" aria-label="Retrato da Yasmin">retrato 4:5</div>
+          <p class="leg">eu, minha casa e meu cenário</p>
+        </div>
+        <div class="card sobre-txt rv">
+          <p>Oi, eu sou a Yas! Crio vídeos UGC para marcas que querem conteúdo com cara de gente de verdade e cabeça de anúncio.</p>
+          <p>Antes de gravar, eu estudo o produto, o público e o briefing, e só então penso no roteiro, do gancho ao CTA. Já são 68 campanhas pagas, do UGC tradicional ao Canvas, para marcas do Brasil e de fora.</p>
+          <p>Sou mãe, casada e trabalho de casa, aqui no Rio. Minha rotina vira cenário real para beleza, maternidade, pet, casa e tecnologia, e o Romeo, meu spitz, também entra em cena nas campanhas pet.</p>
+          <ul class="promessas">
+            <li>Roteiro aprovado antes de gravar</li>
+            <li>Até 2 rodadas de ajuste inclusas</li>
+            <li>Entrega em 7 a 10 dias</li>
+          </ul>
+          <p class="assina">até já, Yas</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CONTEÚDOS DE DESTAQUE -->
+  <section id="destaques">
+    <div class="wrap">
+      <span class="chip">carimbo 02</span>
+      <h2>Conteúdos de <em>destaque</em></h2>
+      <p class="lead">Os três vídeos que eu mostro primeiro para qualquer marca.</p>
+      <div class="dest" id="dest"></div>
+    </div>
+  </section>
+
+  <!-- 4. TRABALHOS POR NICHO -->
+  <section id="trabalhos">
+    <div class="wrap">
+      <span class="chip">carimbo 03</span>
+      <h2>Trabalhos por <em>nicho</em></h2>
+      <p class="lead">Escolha o nicho da sua marca e veja o que eu já criei por ali.</p>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar trabalhos por nicho"></div>
+      <div class="galeria" id="galeria"></div>
+    </div>
+  </section>
+
+  <!-- 5. COMO EU TE AJUDO -->
+  <section id="servicos">
+    <div class="wrap">
+      <span class="chip">carimbo 04</span>
+      <h2>Como eu te <em>ajudo</em></h2>
+      <p class="lead">Do vídeo avulso ao pacote mensal, com roteiro, gravação e edição.</p>
+      <div class="serv" id="serv"></div>
+    </div>
+  </section>
+
+  <!-- 6. NÚMEROS E DEPOIMENTOS -->
+  <section id="numeros">
+    <div class="wrap">
+      <span class="chip">carimbo 05</span>
+      <h2>Números que <em>falam</em> por mim</h2>
+      <div class="metricas" id="metricas"></div>
+      <p class="sub">resultados de campanha</p>
+      <div class="result" id="result"></div>
+      <p class="sub">o que as marcas dizem</p>
+      <div class="depo" id="depo"></div>
+    </div>
+  </section>
+
+  <!-- 7. BORA CRIAR JUNTOS -->
+  <section id="contato">
+    <div class="wrap contato-grid">
+      <div class="rv">
+        <span class="chip">carimbo 06</span>
+        <h2>Bora criar <em>juntos?</em></h2>
+        <p class="lead">Me conta sobre a sua marca e o que você precisa. Eu respondo rapidinho.</p>
+        <div class="canais">
+          <a class="canal card" href="https://wa.me/5521985314393" target="_blank" rel="noopener"><i aria-hidden="true">💬</i> WhatsApp (21) 98531-4393</a>
+          <a class="canal card" href="mailto:contatoyasmincraveiro@gmail.com"><i aria-hidden="true">✉️</i> contatoyasmincraveiro@gmail.com</a>
+          <a class="canal card" href="https://instagram.com/ayasmincraveiro" target="_blank" rel="noopener"><i aria-hidden="true">📸</i> @ayasmincraveiro</a>
+        </div>
+      </div>
+      <div class="rv">
+        <form class="card" id="formContato">
+          <label>Seu nome<input name="nome" required autocomplete="name"></label>
+          <label>Seu e-mail<input name="email" type="email" required autocomplete="email"></label>
+          <label>Mensagem<textarea name="msg" required placeholder="Qual é a marca e o que você precisa?"></textarea></label>
+          <button class="btn btn-p" type="submit">Enviar mensagem</button>
+        </form>
+        <div class="card ok" id="okContato" role="status" tabindex="-1">
+          <b>Recebido!</b>
+          <p>Abri o seu e-mail com a mensagem pronta. É só enviar que eu respondo rapidinho.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 8. RODAPÉ -->
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="ano"></span> Yasmin Craveiro · UGC Creator</span>
+    <nav aria-label="Redes sociais">
+      <a href="https://instagram.com/ayasmincraveiro" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@ayasmincraveiro" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://wa.me/5521985314393" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- CARD DE CAPTURA -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTit">
+  <div class="card">
+    <button class="fechar" id="fechar" aria-label="Fechar">×</button>
+    <span class="chip">portfólio</span>
+    <h2 id="modalTit">Quer meu portfólio <em>completo?</em></h2>
+    <form id="formKit">
+      <label>Nome<input name="nome" required autocomplete="name"></label>
+      <label>E-mail<input name="email" type="email" required autocomplete="email"></label>
+      <button class="btn btn-p" type="submit">Quero receber</button>
+    </form>
+    <p class="ok" id="okKit" role="status">Prontinho! Abri o seu e-mail com o pedido. É só enviar que eu te mando o portfólio completo.</p>
+  </div>
+</div>
+
+<script>
+/* ============ DADOS: edite aqui sem mexer no HTML ============ */
+
+/* Números da capa e da seção de números (valor, prefixo, sufixo, casas decimais, rótulo) */
+const METRICAS = [
+  { valor: 80,  pre: "+", suf: "",  dec: 0, rotulo: "vídeos entregues" },
+  { valor: 55,  pre: "+", suf: "",  dec: 0, rotulo: "marcas atendidas" },
+  { valor: 1.3, pre: "+", suf: "M", dec: 1, rotulo: "views somadas" },
+  { valor: 68,  pre: "+", suf: "",  dec: 0, rotulo: "campanhas pagas" }
+];
+
+/* Os 12 carimbos (marcas em destaque) */
+const CARIMBOS = ["Mercado Pago","HostGator","L'Oréal","Garnier","Grupo Boticário","Maybelline",
+  "Pantene","Open English Junior","Weasy","Samba Skincare","Boapapa","Collum"];
+
+/* Todas as marcas (faixa que corre) */
+const MARCAS = ["Weasy","HostGator","Hoomy","Mercado Pago","Open English Junior","Collum","Boapapa","L'Oréal","Garnier",
+  "Grupo Boticário","Maybelline","Pantene","Menocare","Topway","Nutrino","Nutrado","Prócapz","Pharmapele","Renuv Spa Hair",
+  "Vivaeh!","Crazy Candy","Circus","Onda Marinha","Gagi Kids Brain","Bianco","Romany Lily","Juliage","Samba Skincare",
+  "Vila Veneza","Fênix Pro Cup","Mulher em Forma","Liso Spa Brasil","Fioh","Solara Vida","Fleurity","Saint German",
+  "Aura Beauty","Weshot","Yara Araújo","D'Bianco","Thulu","Innuvia","Popozuda","Alva","Barbour's Beauty","Rituária",
+  "Hidratei","Amend","Maxfem","Kokeshi","Roameo Travel","JobStep.io","Popmaker","GetTrade.ai","Clipa AI","Airlearn"];
+
+/* Destaques: link = endereço do vídeo; capa = caminho da imagem da capa (deixe "" para usar o degradê) */
+const DESTAQUES = [
+  { link: "https://www.instagram.com/reel/DTs-iwWCda_/", capa: "", numero: "+494 mil", rotulo: "views no reels",
+    titulo: "TÍTULO DO CONTEÚDO 01", contexto: "Marca e tipo de vídeo" },
+  { link: "https://www.instagram.com/reel/DcTnCUqBwP0/", capa: "", numero: "+376 mil", rotulo: "views no reels",
+    titulo: "TÍTULO DO CONTEÚDO 02", contexto: "Marca e tipo de vídeo" },
+  { link: "https://vt.tiktok.com/ZSswrsKqR/", capa: "", numero: "+822", rotulo: "views no TikTok",
+    titulo: "TÍTULO DO CONTEÚDO 03", contexto: "Marca e tipo de vídeo" }
+];
+
+/* Nichos dos filtros */
+const NICHOS = ["beleza","skincare","moda","fitness","maternidade","pet","tech"];
+
+/* Trabalhos da galeria: confira o nicho de cada marca e troque o link "#" pelo vídeo */
+const TRABALHOS = [
+  { marca: "Weasy", nicho: "pet", link: "#" },
+  { marca: "Collum", nicho: "pet", link: "#" },
+  { marca: "HostGator", nicho: "tech", link: "#" },
+  { marca: "Clipa AI", nicho: "tech", link: "#" },
+  { marca: "Mercado Pago", nicho: "tech", link: "#" },
+  { marca: "Maybelline", nicho: "beleza", link: "#" },
+  { marca: "Grupo Boticário", nicho: "beleza", link: "#" },
+  { marca: "Samba Skincare", nicho: "skincare", link: "#" },
+  { marca: "Garnier", nicho: "skincare", link: "#" },
+  { marca: "Vila Veneza", nicho: "moda", link: "#" },
+  { marca: "Mulher em Forma", nicho: "fitness", link: "#" },
+  { marca: "Gagi Kids Brain", nicho: "maternidade", link: "#" }
+];
+
+/* Serviços */
+const SERVICOS = [
+  { titulo: "Vídeo UGC", texto: "Roteiro, gravação e edição de um vídeo pensado para vender, pronto para os seus canais e anúncios." },
+  { titulo: "Corte para anúncio", texto: "Versões curtas com ganchos diferentes para você testar no tráfego pago e ver qual performa melhor." },
+  { titulo: "Fotos do produto", texto: "Fotos em uso real, com o produto na rotina, para redes sociais, site e e-commerce." },
+  { titulo: "Unboxing", texto: "A primeira impressão do produto, do pacote à primeira aplicação, com a reação de quem está abrindo." },
+  { titulo: "Publicação no meu perfil", texto: "Seu vídeo publicado no meu Instagram ou TikTok, como serviço à parte, com cachê ou comissão." },
+  { titulo: "Pacote mensal", texto: "Vídeos todo mês para a sua marca ter conteúdo novo sempre, com valor por vídeo menor." }
+];
+
+/* Resultados de campanha */
+const RESULTADOS = [
+  { titulo: "Weasy: contrato renovado", texto: "Pacote mensal de vídeos por 4 meses seguidos e parceria renovada por mais 3." },
+  { titulo: "HostGator: parceria trimestral", texto: "Campanha de outubro a dezembro e entrada no hub de influenciadores da marca." },
+  { titulo: "RESULTADO 03", texto: "Escreva aqui o resultado de outra campanha (views, vendas, renovação)." }
+];
+
+/* Depoimentos */
+const DEPOIMENTOS = [
+  { texto: "Cole aqui o depoimento real deste cliente.", nome: "Cliente 01", empresa: "Empresa 01" },
+  { texto: "Cole aqui o depoimento real deste cliente.", nome: "Cliente 02", empresa: "Empresa 02" },
+  { texto: "Cole aqui o depoimento real deste cliente.", nome: "Cliente 03", empresa: "Empresa 03" },
+  { texto: "Cole aqui o depoimento real deste cliente.", nome: "Cliente 04", empresa: "Empresa 04" }
+];
+
+/* E-mail que recebe as mensagens do formulário e os pedidos de portfólio */
+const EMAIL = "contatoyasmincraveiro@gmail.com";
+
+/* ============ A partir daqui, não precisa mexer ============ */
+const $ = s => document.querySelector(s);
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt = (v, d) => v.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+/* Números da capa (os três primeiros) */
+$('#miniNums').innerHTML = METRICAS.slice(0, 3).map(m =>
+  `<div><strong>${m.pre}${fmt(m.valor, m.dec)}${m.suf}</strong><span>${m.rotulo}</span></div>`).join('');
+
+/* Carimbos girados */
+$('#stamps').innerHTML = CARIMBOS.map((c, i) =>
+  `<div class="stamp" style="transform:rotate(${(i % 2 ? 1 : -1) * (4 + (i * 7) % 10)}deg)">${c}</div>`).join('');
+
+/* Faixa de marcas (duplicada para o loop) */
+const f = MARCAS.map(m => `<span>${m}</span>`).join('');
+$('#faixa').innerHTML = f + f;
+
+/* Destaques */
+$('#dest').innerHTML = DESTAQUES.map((d, i) => `
+  <a class="vid card rv" href="${d.link}" target="_blank" rel="noopener" aria-label="Assistir: ${d.titulo}">
+    ${d.capa ? `<img src="${d.capa}" alt="Capa do vídeo ${d.titulo}" style="aspect-ratio:9/16;object-fit:cover;border-radius:14px">`
+             : `<div class="ph r916">capa do vídeo 9:16<span class="play" aria-hidden="true"></span></div>`}
+    <div class="num">${d.numero}</div><div class="rot">${d.rotulo}</div>
+    <h3>${d.titulo}</h3><p>${d.contexto}</p>
+  </a>`).join('');
+
+/* Filtros e galeria */
+function galeria(n) {
+  $('#galeria').innerHTML = TRABALHOS.filter(t => n === 'todos' || t.nicho === n).map(t => `
+    <a class="trab card" href="${t.link}" ${t.link !== '#' ? 'target="_blank" rel="noopener"' : ''}>
+      <div class="ph r916">vídeo 9:16</div><h3>${t.marca}</h3><span>${t.nicho}</span>
+    </a>`).join('') || '<p>Em breve, trabalhos deste nicho por aqui.</p>';
+}
+$('#filtros').innerHTML = ['todos', ...NICHOS].map((n, i) =>
+  `<button type="button" data-n="${n}" aria-pressed="${i === 0}">${n}</button>`).join('');
+$('#filtros').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#filtros button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  galeria(b.dataset.n);
+});
+galeria('todos');
+
+/* Serviços */
+$('#serv').innerHTML = SERVICOS.map((s, i) =>
+  `<div class="card rv"><div class="n">${String(i + 1).padStart(2, '0')}</div><h3>${s.titulo}</h3><p>${s.texto}</p></div>`).join('');
+
+/* Métricas com contador */
+$('#metricas').innerHTML = METRICAS.map((m, i) =>
+  `<div class="card rv"><strong data-i="${i}">${m.pre}${fmt(reduz ? m.valor : 0, m.dec)}${m.suf}</strong><span>${m.rotulo}</span></div>`).join('');
+$('#result').innerHTML = RESULTADOS.map(r => `<div class="card rv"><b>${r.titulo}</b><p>${r.texto}</p></div>`).join('');
+$('#depo').innerHTML = DEPOIMENTOS.map(d =>
+  `<figure class="card rv"><blockquote>"${d.texto}"</blockquote><figcaption><cite>${d.nome}<small>${d.empresa}</small></cite></figcaption></figure>`).join('');
+
+function conta(el) {
+  const m = METRICAS[el.dataset.i], t0 = performance.now(), dur = 1600;
+  (function passo(t) {
+    const p = Math.min((t - t0) / dur, 1), v = m.valor * (1 - Math.pow(1 - p, 3));
+    el.textContent = m.pre + fmt(v, m.dec) + m.suf;
+    if (p < 1) requestAnimationFrame(passo);
+  })(t0);
+}
+
+/* Entrada suave ao rolar */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in');
+  const n = e.target.querySelector('strong[data-i]');
+  if (n && !reduz) conta(n);
+  io.unobserve(e.target);
+}), { threshold: .15 });
+document.querySelectorAll('.rv').forEach(el => reduz ? el.classList.add('in') : io.observe(el));
+
+/* Menu sanduíche */
+const burger = $('.burger'), menu = $('#menu');
+burger.addEventListener('click', () => {
+  const on = menu.classList.toggle('on');
+  burger.setAttribute('aria-expanded', on);
+  burger.setAttribute('aria-label', on ? 'Fechar menu' : 'Abrir menu');
+});
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  menu.classList.remove('on'); burger.setAttribute('aria-expanded', false);
+}));
+
+/* Formulário de contato: abre o e-mail com a mensagem pronta e mostra a confirmação */
+$('#formContato').addEventListener('submit', e => {
+  e.preventDefault();
+  const d = new FormData(e.target);
+  const corpo = `Nome: ${d.get('nome')}\nE-mail: ${d.get('email')}\n\n${d.get('msg')}`;
+  window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Parceria UGC: ' + d.get('nome'))}&body=${encodeURIComponent(corpo)}`;
+  e.target.style.display = 'none';
+  $('#okContato').classList.add('on'); $('#okContato').focus();
+});
+
+/* Card de captura: aparece depois de 7 segundos, uma vez por visita */
+const modal = $('#modal');
+function abre() { modal.classList.add('on'); $('#fechar').focus(); }
+function fecha() { modal.classList.remove('on'); }
+try {
+  if (!sessionStorage.getItem('kitVisto')) {
+    setTimeout(() => { abre(); sessionStorage.setItem('kitVisto', '1'); }, 7000);
+  }
+} catch (err) {}
+$('#fechar').addEventListener('click', fecha);
+modal.addEventListener('click', e => { if (e.target === modal) fecha(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') fecha(); });
+$('#formKit').addEventListener('submit', e => {
+  e.preventDefault();
+  const d = new FormData(e.target);
+  window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Quero o portfólio completo')}&body=${encodeURIComponent('Nome: ' + d.get('nome') + '\nE-mail: ' + d.get('email'))}`;
+  e.target.style.display = 'none'; $('#okKit').classList.add('on');
+});
+
+/* Ano automático */
+$('#ano').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
