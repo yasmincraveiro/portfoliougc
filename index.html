@@ -88,6 +88,18 @@
   .selo b{display:block;font-family:var(--serif);font-weight:400;font-size:1.6rem}
 
   /* Carimbos */
+  .ticker{background:var(--vinho);overflow:hidden;padding:20px 0;white-space:nowrap}
+  .ticker-in{display:inline-flex;align-items:center;animation:corre 38s linear infinite}
+  .ticker-in span{font-family:var(--serif);font-size:1.25rem;text-transform:uppercase;letter-spacing:.02em;color:var(--off);padding:0 26px}
+  .ticker-in i{font-style:normal;color:var(--rosa);font-size:.9rem}
+  .faixa-nums{padding:44px 0 8px}
+  .faixa-nums .metricas{margin:0;gap:0}
+  .faixa-nums .metricas .card{background:none;border:0;box-shadow:none;border-radius:0;padding:6px 26px;text-align:left;border-left:1px solid var(--borda)}
+  .faixa-nums .metricas .card:first-child{border-left:0;padding-left:0}
+  .faixa-nums .metricas strong{font-size:3rem;color:var(--vinho)}
+  .faixa-nums .metricas span{display:block;margin-top:8px;font-size:.74rem;letter-spacing:.16em}
+  .sec-marcas{padding:30px 0 20px}
+  .sec-marcas .marcas{margin-top:0}
   .marcas{margin-top:64px;padding:8px 0 4px}
   .marcas-tit{display:flex;align-items:center;gap:22px;justify-content:center;margin-bottom:28px}
   .marcas-tit::before,.marcas-tit::after{content:"";flex:1;max-width:260px;height:1px;background:var(--borda)}
@@ -221,7 +233,7 @@
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .rv{opacity:1;transform:none;transition:none}
-    .logos-in{animation:none}
+    .logos-in,.ticker-in{animation:none}
     .logos{overflow-x:auto}
     .vid:hover,.btn:hover{transform:none}
   }
@@ -240,6 +252,8 @@
     .dest{max-width:380px;margin:0 auto}
     .galeria{grid-template-columns:repeat(2,1fr)}
     .metricas{grid-template-columns:repeat(2,1fr)}
+    .faixa-nums .metricas{row-gap:26px}.faixa-nums .metricas .card:nth-child(odd){border-left:0;padding-left:0}.faixa-nums .metricas strong{font-size:2.4rem}
+    .ticker-in span{font-size:1.05rem;padding:0 18px}
     section{padding:70px 0}
   }
   @media (max-width:900px){.flutua{max-width:190px;padding:9px 12px;font-size:.75rem}.flutua b{font-size:.8rem}.flutua .check{width:28px;height:28px}.foto{width:min(320px,86%)}.f1{left:-14px;right:auto;bottom:auto;top:22%}.f2{right:-14px;left:auto;bottom:70px}}
@@ -260,9 +274,8 @@
     <ul class="links" id="menu">
       <li><a href="#sobre">sobre</a></li>
       <li><a href="#destaques">destaques</a></li>
-      <li><a href="#trabalhos">trabalhos</a></li>
+      <li><a href="#trabalhos">nichos</a></li>
       <li><a href="#servicos">serviços</a></li>
-      <li><a href="#numeros">números</a></li>
       <li><a href="#contato" class="btn btn-p">contato</a></li>
     </ul>
   </div>
@@ -292,10 +305,18 @@
         <div class="flutua f2"><span class="check" aria-hidden="true">✓</span><span><b>+494 mil views</b><small>Reels de campanha</small></span></div>
       </div>
     </div>
+  </section>
 
-    <div class="marcas rv" aria-label="Marcas que confiam no meu trabalho">
-      <div class="marcas-tit"><h3>Marcas que confiam no meu trabalho</h3></div>
-      <div class="logos"><div class="logos-in" id="logos"></div></div>
+
+  <!-- 1b. FAIXA DE SERVIÇOS QUE CORRE -->
+  <div class="ticker" aria-label="O que eu faço: criativos de alta performance, roteiros estratégicos, fotos lifestyle, conteúdo e-commerce, publipost e UGC de conversão">
+    <div class="ticker-in" id="ticker" aria-hidden="true"></div>
+  </div>
+
+  <!-- 1c. NÚMEROS EM FAIXA -->
+  <section class="faixa-nums">
+    <div class="wrap">
+      <div class="metricas" id="metricas"></div>
     </div>
   </section>
 
@@ -322,6 +343,14 @@
           <p class="assina">até já, Yas</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- 2b. MARCAS -->
+  <section class="sec-marcas">
+    <div class="wrap marcas rv" aria-label="Marcas que confiam no meu trabalho">
+      <div class="marcas-tit"><h3>Marcas que confiam no meu trabalho</h3></div>
+      <div class="logos"><div class="logos-in" id="logos"></div></div>
     </div>
   </section>
 
@@ -356,11 +385,10 @@
   </section>
 
   <!-- 6. NÚMEROS E DEPOIMENTOS -->
-  <section id="numeros">
+  <section id="depoimentos">
     <div class="wrap">
       <span class="chip">carimbo 05</span>
-      <h2>Números que <em>falam</em> por mim</h2>
-      <div class="metricas" id="metricas"></div>
+      <h2>O que dizem sobre o <em>trabalho</em></h2>
       <p class="sub">resultados de campanha</p>
       <div class="result" id="result"></div>
       <p class="sub">o que as marcas dizem</p>
@@ -553,6 +581,11 @@ const fmt = (v, d) => v.toLocaleString('pt-BR', { minimumFractionDigits: d, maxi
 /* Números da capa (os três primeiros) */
 $('#miniNums').innerHTML = METRICAS.slice(0, 3).map(m =>
   `${m.pre}${fmt(m.valor, m.dec)}${m.suf} ${m.rotulo.replace(' entregues','').replace(' atendidas','').replace(' somadas','')}`).join('<i aria-hidden="true">|</i>');
+
+/* Faixa que corre (duplicada para o loop) */
+const FAIXA = ["Criativos de Alta Performance","Roteiros Estratégicos","Fotos Lifestyle","Conteúdo E-commerce","Publipost","UGC de Conversão"];
+const tk = FAIXA.map(t => `<span>${t}</span><i>◆</i>`).join('');
+$('#ticker').innerHTML = tk + tk + tk + tk;
 
 /* Carrossel de logos (duplicado para o loop) */
 const lg = LOGOS.map(([n, f]) => `<div class="logo-c"><img src="${f}" alt="${n}"></div>`).join('');
