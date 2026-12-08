@@ -149,13 +149,25 @@
   .vc{flex:0 0 auto;width:196px;scroll-snap-align:start}
   .vc-box{position:relative;display:block;width:100%;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:var(--vinho);box-shadow:0 8px 22px rgba(59,42,36,.14);border:0;padding:0;cursor:pointer}
   .vc-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .vc-box iframe{position:absolute;left:0;top:-72px;width:100%;height:calc(100% + 144px);border:0;pointer-events:none}
-  .vc-box .ov{position:absolute;inset:0;z-index:2;background:transparent}
-  .vc-box .pl.off{display:none}
-  .vc-box.pausado .pl.off{display:grid}
-  .vc-box .pl{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .2s}
-  .vc-box .pl::after{content:"";margin-left:4px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent var(--terra)}
+  .vc-box .pl,.lb-tela .pl{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .2s}
+  .vc-box .pl::after,.lb-tela .pl::after{content:"";margin-left:4px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent var(--terra)}
   .vc-box:hover .pl{transform:scale(1.1)}
+  .lb{position:fixed;inset:0;z-index:200;background:rgba(18,10,8,.97);display:none;align-items:center;justify-content:center;padding:24px}
+  .lb.on{display:flex}
+  .lb-info{position:absolute;left:36px;top:34px;max-width:30vw;color:var(--off)}
+  .lb-info small{display:block;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(246,241,234,.65)}
+  .lb-info b{display:block;font-family:var(--serif);font-weight:400;font-size:2rem;line-height:1.1;margin:6px 0 0}
+  .lb-tela{position:relative;height:min(86vh,780px);aspect-ratio:9/16;max-width:92vw;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .lb-tela iframe{position:absolute;left:0;top:-80px;width:100%;height:calc(100% + 160px);border:0;pointer-events:none}
+  .lb-tela .ov{position:absolute;inset:0;z-index:2;cursor:pointer;background:transparent}
+  .lb-tela .pl{display:none;z-index:3;pointer-events:none}
+  .lb-tela.pausado .pl{display:grid}
+  .lb-x,.lb-s{position:absolute;border-radius:50%;border:0;background:rgba(246,241,234,.14);color:var(--off);cursor:pointer;display:grid;place-items:center}
+  .lb-x:hover,.lb-s:hover{background:var(--rosa);color:var(--choc)}
+  .lb-x{right:30px;top:30px;width:56px;height:56px;font-size:1.9rem;line-height:1}
+  .lb-s{top:50%;width:48px;height:48px;margin-top:-24px;font-size:1.3rem}
+  .lb-s.ant{left:calc(50% - min(43vh,390px) * .5625 - 84px)}
+  .lb-s.prox{right:calc(50% - min(43vh,390px) * .5625 - 84px)}
   .vc h4{font-family:var(--sans);font-weight:500;font-size:.95rem;color:var(--choc);margin-top:10px;line-height:1.25}
   .trab{padding:12px;text-decoration:none;display:block}
   .trab .ph{background:linear-gradient(165deg,var(--areia),var(--terra));color:rgba(255,255,255,.85)}
@@ -269,7 +281,7 @@
     .dest,.serv,.result,.depo{grid-template-columns:1fr}
     .serv{max-width:460px;margin-left:auto;margin-right:auto}
     .dest{max-width:380px;margin:0 auto}
-    .vc{width:150px}.nb-setas{display:none}.nb-top h3{font-size:1.45rem}
+    .lb-info{display:none}.lb{padding:12px}.lb-tela{height:84vh}.lb-s{display:none}.lb-x{right:14px;top:14px;width:46px;height:46px}.vc{width:150px}.nb-setas{display:none}.nb-top h3{font-size:1.45rem}
     .metricas{grid-template-columns:repeat(2,1fr)}
     .faixa-nums .metricas{row-gap:26px}.faixa-nums .metricas .card:nth-child(odd){border-left:0;padding-left:0}.faixa-nums .metricas strong{font-size:2.4rem}
     .ticker-in span{font-size:.95rem;padding:0 16px}
@@ -391,6 +403,7 @@
       <p class="lead">Escolha o nicho da sua marca e assista aos vídeos aqui mesmo, é só clicar.</p>
       <div class="filtros" id="filtros" role="group" aria-label="Filtrar trabalhos por nicho"></div>
       <div id="galeria"></div>
+      <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Vídeo" hidden></div>
     </div>
   </section>
 
@@ -644,7 +657,7 @@ const cardVideo = ([marca, id]) => `
     <h4>${marca}</h4>
   </div>`;
 $('#galeria').innerHTML = NICHOS.map(n => `
-  <div class="nb" data-n="${n.id}">
+  <div class="nb" data-n="${n.id}" data-nome="${n.nome}">
     <div class="nb-top"><h3>${n.nome}</h3><small>${n.videos.length} vídeos</small>
       <div class="nb-setas"><button type="button" data-d="-1" aria-label="Anterior">←</button><button type="button" data-d="1" aria-label="Próximo">→</button></div>
     </div>
@@ -659,26 +672,45 @@ $('#filtros').addEventListener('click', e => {
   $('#galeria').classList.toggle('so-um', um);
   document.querySelectorAll('.nb').forEach(x => x.hidden = um && x.dataset.n !== b.dataset.n);
 });
+let lbLista = [], lbPos = 0, lbTocando = true;
+const lb = $('#lb');
+function lbAbrir(lista, pos) {
+  lbLista = lista; lbPos = (pos + lista.length) % lista.length; lbTocando = true;
+  const box = lista[lbPos], id = box.dataset.id, nicho = box.closest('.nb').dataset.nome;
+  lb.innerHTML = `
+    <div class="lb-info"><small>${nicho}</small><b>${box.dataset.m}</b></div>
+    <button class="lb-x" type="button" aria-label="Fechar">×</button>
+    <button class="lb-s ant" type="button" aria-label="Vídeo anterior">←</button>
+    <div class="lb-tela" id="lbTela">
+      <iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&controls=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&cc_load_policy=0&disablekb=1&fs=0&enablejsapi=1&loop=1&playlist=${id}&origin=${location.origin}" title="Vídeo da ${box.dataset.m}" allow="autoplay; encrypted-media"></iframe>
+      <span class="ov" role="button" aria-label="Pausar ou continuar o vídeo"></span><span class="pl" aria-hidden="true"></span>
+    </div>
+    <button class="lb-s prox" type="button" aria-label="Próximo vídeo">→</button>`;
+  lb.hidden = false; lb.classList.add('on'); document.body.style.overflow = 'hidden';
+  lb.querySelector('.lb-x').focus();
+}
+function lbFechar() { lb.classList.remove('on'); lb.hidden = true; lb.innerHTML = ''; document.body.style.overflow = ''; }
 $('#galeria').addEventListener('click', e => {
   const seta = e.target.closest('.nb-setas button');
   if (seta) { const f = seta.closest('.nb').querySelector('.fileira'); f.scrollBy({ left: seta.dataset.d * 420, behavior: 'smooth' }); return; }
-  const box = e.target.closest('.vc-box'); if (!box || box.querySelector('iframe') || e.target.closest('.ov')) return;
-  /* só um vídeo toca por vez: devolve os outros para a capa */
-  document.querySelectorAll('.vc-box iframe').forEach(f => {
-    const o = f.parentElement;
-    o.innerHTML = `<img src="https://i.ytimg.com/vi/${o.dataset.id}/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="pl" aria-hidden="true"></span>`;
-  });
-  const id = box.dataset.id;
-  box.dataset.tocando = '1'; box.classList.remove('pausado');
-  box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&controls=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&cc_load_policy=0&disablekb=1&fs=0&enablejsapi=1&loop=1&playlist=${id}&origin=${location.origin}" title="Vídeo da ${box.dataset.m}" allow="autoplay; encrypted-media"></iframe><span class="ov" role="button" aria-label="Pausar ou continuar o vídeo"></span><span class="pl off" aria-hidden="true"></span>`;
+  const box = e.target.closest('.vc-box'); if (!box) return;
+  const lista = [...box.closest('.fileira').querySelectorAll('.vc-box')];
+  lbAbrir(lista, lista.indexOf(box));
 });
-/* pausar e continuar sem mostrar os controles do YouTube */
-$('#galeria').addEventListener('click', e => {
-  const ov = e.target.closest('.ov'); if (!ov) return;
-  const box = ov.parentElement, f = box.querySelector('iframe');
-  const tocando = box.dataset.tocando === '1';
-  f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: tocando ? 'pauseVideo' : 'playVideo', args: '' }), '*');
-  box.dataset.tocando = tocando ? '0' : '1'; box.classList.toggle('pausado', tocando);
+lb.addEventListener('click', e => {
+  if (e.target.closest('.lb-x') || e.target === lb) return lbFechar();
+  if (e.target.closest('.ant')) return lbAbrir(lbLista, lbPos - 1);
+  if (e.target.closest('.prox')) return lbAbrir(lbLista, lbPos + 1);
+  if (!e.target.closest('.ov')) return;
+  const tela = $('#lbTela');
+  tela.querySelector('iframe').contentWindow.postMessage(JSON.stringify({ event: 'command', func: lbTocando ? 'pauseVideo' : 'playVideo', args: '' }), '*');
+  lbTocando = !lbTocando; tela.classList.toggle('pausado', !lbTocando);
+});
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('on')) return;
+  if (e.key === 'Escape') lbFechar();
+  if (e.key === 'ArrowLeft') lbAbrir(lbLista, lbPos - 1);
+  if (e.key === 'ArrowRight') lbAbrir(lbLista, lbPos + 1);
 });
 
 /* Serviços */
