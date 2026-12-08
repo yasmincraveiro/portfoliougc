@@ -399,17 +399,30 @@
 @media (max-width:380px){.logo{font-size:1rem}.trab{font-size:.74rem;padding:9px 10px}.lang button{padding:5px 7px}}
 </style>
 <style id="dest-novo">
-.dest{grid-template-columns:repeat(3,minmax(0,250px));justify-content:center;gap:28px;margin-top:8px}
-.vid{padding:10px}
-.vid .num{font-size:1.9rem;margin-top:12px}
-.vid h3{font-size:.98rem}
-.vid p{font-size:.84rem}
-.dest-lead{max-width:640px}
-#destaques h2{text-wrap:balance}
+.dest-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.dest-txt h2{text-wrap:balance;font-size:clamp(2.2rem,4.6vw,3.4rem)}
+.dest-sub{font-size:1.15rem;color:var(--vinho);margin-bottom:16px;font-weight:500}
+.dest-par{font-size:1.05rem;line-height:1.7;color:var(--suave)}
+.dest-par strong{color:var(--choc);font-weight:600}
+.dest-wrap{position:relative;--g:22px;min-width:0;margin-right:calc((100vw - min(1120px,92vw)) / -2)}
+.dest-vp{overflow:hidden}
+#destaques .dest{display:flex;grid-template-columns:none;gap:var(--g);max-width:none;margin:0;padding:0;overflow:visible;touch-action:pan-y;justify-content:flex-start}
+#destaques .dest.anim{transition:transform .45s ease}
+#destaques .vid{flex:0 0 290px;padding:0;background:none;border:0;box-shadow:none;text-align:center;transform:none!important}
+#destaques .vid .capa-d{border-radius:22px}
+#destaques .vid .num{font-size:1.8rem;margin-top:16px;color:var(--vinho)}
+#destaques .vid .rot{font-size:.9rem;letter-spacing:0;text-transform:none;color:var(--suave)}
+#destaques .vid h3{font-size:.95rem;margin-top:8px}
+#destaques .vid p{font-size:.84rem}
+.dest-seta{position:absolute;top:240px;z-index:3;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,253,249,.94);color:var(--choc);font-size:1.6rem;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(59,42,36,.22)}
+.dest-seta.ant{left:12px}.dest-seta.prox{right:18px}
+.dest-seta:hover{background:var(--rosa)}
 @media (max-width:900px){
- .dest{display:flex;grid-template-columns:none;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;max-width:none;margin:0 -4vw;padding:6px 4vw 14px;scroll-padding:0 4vw;-webkit-overflow-scrolling:touch;scrollbar-width:none}
- .dest::-webkit-scrollbar{display:none}
- .dest .vid{flex:0 0 58%;max-width:240px;scroll-snap-align:start}
+ .dest-grid{grid-template-columns:1fr;gap:30px}
+ .dest-wrap{--g:14px}
+ #destaques .vid{flex:0 0 62vw;max-width:250px}
+ .dest-seta{width:42px;height:42px;font-size:1.4rem;top:34vw}
+ .dest-seta.prox{right:10px}
  .filtros{flex-wrap:nowrap;overflow-x:auto;margin:0 -4vw 22px;padding:2px 4vw 8px;scroll-snap-type:x proximity;scroll-padding:0 4vw;scrollbar-width:none}
  .filtros::-webkit-scrollbar{display:none}
  .filtros button{flex:0 0 auto;white-space:nowrap;scroll-snap-align:center}
@@ -517,11 +530,18 @@
 
   <!-- 3. CONTEÚDOS DE DESTAQUE -->
   <section id="destaques">
-    <div class="wrap">
-      <span class="chip">Conteúdos que estouraram</span>
-      <h2>Vídeos que <em>pararam</em> o scroll</h2>
-      <p class="lead dest-lead">Vídeos que criei e que as marcas postaram nos próprios perfis, com alcance de centenas de milhares de views.</p>
-      <div class="dest" id="dest"></div>
+    <div class="wrap dest-grid">
+      <div class="dest-txt rv">
+        <span class="chip">Conteúdos que estouraram</span>
+        <h2>Vídeos que <em>pararam</em> o scroll</h2>
+        <p class="dest-sub">Criados por mim e postados nos perfis das próprias marcas.</p>
+        <p class="dest-par">Os três passaram de <strong>370 mil views</strong>, e o maior chegou a <strong>822 mil</strong>. No total, são mais de <strong>1,3M de views</strong> somadas em <strong>68 campanhas pagas</strong>, e é por isso que as marcas voltam a me chamar.</p>
+      </div>
+      <div class="dest-wrap rv">
+        <button type="button" class="dest-seta ant" id="destAnt" aria-label="Vídeo anterior">‹</button>
+        <div class="dest-vp"><div class="dest" id="dest"></div></div>
+        <button type="button" class="dest-seta prox" id="destProx" aria-label="Próximo vídeo">›</button>
+      </div>
     </div>
   </section>
 
@@ -781,8 +801,22 @@ $('#dest').innerHTML = DESTAQUES.map((d, i) => {
   </${d.yt ? 'div' : 'a'}>`;
 }).join('');
 const abreDest = el => { const l = [...document.querySelectorAll('.dest-yt')]; lbAbrir(l, l.indexOf(el)); };
-$('#dest').addEventListener('click', e => { const c = e.target.closest('.dest-yt'); if (c) abreDest(c); });
+let destArrasto = false;
+$('#dest').addEventListener('click', e => { if (destArrasto) return; const c = e.target.closest('.dest-yt'); if (c) abreDest(c); });
 $('#dest').addEventListener('keydown', e => { const c = e.target.closest('.dest-yt'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abreDest(c); } });
+(() => {
+  const trilho = $('#dest'); let busy = false, sx = null;
+  const passo = () => trilho.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(trilho).columnGap || 22);
+  const prox = () => { if (busy) return; busy = true; trilho.classList.add('anim'); trilho.style.transform = `translateX(${-passo()}px)`;
+    setTimeout(() => { trilho.classList.remove('anim'); trilho.appendChild(trilho.firstElementChild); trilho.style.transform = ''; busy = false; }, 470); };
+  const ant = () => { if (busy) return; busy = true; trilho.classList.remove('anim'); trilho.insertBefore(trilho.lastElementChild, trilho.firstElementChild);
+    trilho.style.transform = `translateX(${-passo()}px)`; void trilho.offsetWidth; trilho.classList.add('anim'); trilho.style.transform = '';
+    setTimeout(() => { trilho.classList.remove('anim'); busy = false; }, 470); };
+  $('#destProx').addEventListener('click', prox); $('#destAnt').addEventListener('click', ant);
+  trilho.addEventListener('pointerdown', e => { sx = e.clientX; });
+  trilho.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null;
+    if (Math.abs(dx) > 40) { destArrasto = true; setTimeout(() => destArrasto = false, 80); (dx < 0 ? prox : ant)(); } });
+})();
 
 /* Filtros e galeria de vídeos por nicho */
 const cardVideo = ([marca, id]) => `
@@ -965,7 +999,7 @@ var EN = {
  'Yasmin Craveiro sorrindo à mesa de trabalho, com notebook':'Yasmin Craveiro smiling at her desk, with a laptop',
  'Marcas que confiam no meu trabalho':'Brands that trust my work',
  'Conteúdos que estouraram':'Content that blew up',
- 'Vídeos que criei e que as marcas postaram nos próprios perfis, com alcance de centenas de milhares de views.':'Videos I created that brands posted on their own profiles, reaching hundreds of thousands of views.',
+ 'Criados por mim e postados nos perfis das próprias marcas.':'Created by me and posted on the brands\' own profiles.',
  'views no reels':'reels views','views no TikTok':'TikTok views','Vídeo em destaque':'Featured video','Bem-estar & Autocuidado':'Wellness & Self-care','Beleza':'Beauty','UGC no TikTok':'UGC on TikTok',
  'Navegue pelos nichos. Cada linha é uma especialidade. Deslize pro lado pra ver mais.':'Browse the niches. Each row is a specialty. Swipe sideways to see more.',
  'Filtrar trabalhos por nicho':'Filter work by niche','Todos':'All','Cabelo':'Hair','Maternidade':'Motherhood','Moda':'Fashion','Casa & E-commerce':'Home & E-commerce',
@@ -994,6 +1028,7 @@ var EN_HTML = [
  ['#sobre .sobre-txt p:nth-of-type(1)', "I'm <strong>38</strong>, a <strong>UGC Creator</strong> in <strong>Rio de Janeiro</strong>, a mom and married, and that real routine is where my videos come from. In just over a year, I've delivered <strong>80+ videos</strong> for <strong>55+ brands</strong>, from traditional UGC to Canvas, in Brazil and abroad. Before filming, I study the product, the audience and the brief, and plan <strong>every scene from hook to CTA</strong> to make the customer stop, watch and buy."],
  ['#sobre .sobre-txt p:nth-of-type(2)', "That's <strong>68 paid campaigns</strong>, over <strong>1.3M views</strong> combined and brands that come back: <strong>Weasy renewed my monthly package</strong> after 4 months in a row, and I joined <strong>HostGator's influencer hub</strong>. I've also created for brands like Mercado Pago, L'Oréal, Grupo Boticário and Maybelline."],
  ['#destaques h2', 'Videos that <em>stopped</em> the scroll'],
+ ['#destaques .dest-par', 'All three passed <strong>370K views</strong>, and the biggest reached <strong>822K</strong>. In total, that is over <strong>1.3M views</strong> combined across <strong>68 paid campaigns</strong>, which is why brands keep coming back to me.'],
  ['#trabalhos h2', 'What kind of <em>content</em> do you need?'],
  ['#servicos h2', 'What can we <em>create</em> together?'],
  ['#depoimentos h2', 'What they say about the <em>work</em>'],
