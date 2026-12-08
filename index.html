@@ -109,7 +109,7 @@
   .logos-in{display:flex;gap:16px;width:max-content;animation:corre 55s linear infinite}
   .logos:hover .logos-in{animation-play-state:paused}
   .logo-c{flex:0 0 auto;width:98px;height:98px;border-radius:50%;background:#FFFDF9;border:1px solid var(--borda);box-shadow:0 6px 18px rgba(59,42,36,.09);display:grid;place-items:center}
-  .logo-c.cheio{overflow:hidden}.logo-c.cheio img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;border-radius:50%}
+  .logo-c.cheio img{width:70px;height:70px;max-width:none;max-height:none;object-fit:cover;border-radius:50%}
   .logo-c img{max-width:70px;max-height:40px;width:auto;height:auto;display:block}
   @keyframes corre{to{transform:translateX(-50%)}}
 
@@ -222,7 +222,7 @@
   .depo-seta.ant{left:-22px}.depo-seta.prox{right:-22px}
   .logo-d{position:absolute;top:-52px;left:50%;transform:translateX(-50%);width:104px;height:104px;border-radius:50%;background:#FFFDF9;border:1px solid var(--borda);box-shadow:0 0 0 8px rgba(255,253,249,.55),0 8px 22px rgba(59,42,36,.12);display:grid;place-items:center;font-family:var(--serif);font-size:2.2rem;color:var(--vinho)}
   .logo-d img{max-width:76px;max-height:44px;width:auto;height:auto;display:block}
-  .logo-d.cheio{overflow:hidden;display:block}.logo-d.cheio img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;border-radius:50%}
+  .logo-d.cheio img{width:72px;height:72px;max-width:none;max-height:none;object-fit:cover;border-radius:50%}
   .depo cite{font-style:normal;font-family:var(--serif);font-size:1.3rem;color:var(--choc);display:block;margin-bottom:6px}
   .estr{color:var(--vinho);letter-spacing:.12em;font-size:1rem;margin-bottom:6px}
   .depo .fonte{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--suave);margin-bottom:12px}
@@ -304,7 +304,7 @@
   @media (max-width:900px){.flutua{max-width:190px;padding:9px 12px;font-size:.75rem}.flutua b{font-size:.8rem}.flutua .check{width:28px;height:28px}.foto{width:min(320px,86%)}.f1{left:-14px;right:auto;bottom:auto;top:22%}.f2{right:-14px;left:auto;bottom:70px}}
   @media (max-width:520px){.final-form .dupla{grid-template-columns:1fr}.final-card{padding:24px}.scard{padding:30px 24px}}
   @media (max-width:420px){
-    .logo-c{width:84px;height:84px}.logo-c img{max-width:60px;max-height:34px}.logos-in{gap:12px}
+    .logo-c{width:84px;height:84px}.logo-c img{max-width:60px;max-height:34px}.logo-c.cheio img{width:60px;height:60px}.logos-in{gap:12px}
     .mini{gap:22px}
     .selo{width:88px;height:88px;right:-6px}
   }
@@ -505,7 +505,7 @@ const METRICAS = [
 
 /* Logos das marcas (carrossel). [nome, arquivo] */
 const LOGOS = [
-  ["Weasy","logos/weasy.webp",1],
+  ["Weasy","logos/weasy.webp"],
   ["Thulu","logos/thulu.webp",1],
   ["Renuv Spa Hair","logos/renuv-spa-hair.webp",1],
   ["HostGator","logos/hostgator.webp"],
@@ -621,7 +621,7 @@ const RESULTADOS = [
 const DEPOIMENTOS = [
   { texto: "Recebemos vários roteiros feitos por IA e quase nenhum deles foi editado. O seu cuidado, roteiro e gravação ficaram muito bons!", marca: "Menocare", logo: "menocare", fonte: "Mensagem no WhatsApp", print: "12" },
   { texto: "Adoramos o resultado! A criadora entendeu muito bem a proposta da marca e apresentou o produto de forma natural, elegante e envolvente. O conteúdo ficou muito bem produzido e alinhado ao briefing. Foi uma ótima experiência trabalhar com ela!", marca: "Vivaeh!", logo: "vivaeh", fonte: "Avaliação na plataforma", estrelas: 5, print: "14" },
-  { texto: "Passando para dizer que nós amamos os vídeos! Todos estão aprovados. Muito obrigada pelos vídeos extras, foi um carinho que fez toda a diferença. Mais uma vez, parabéns! Os conteúdos ficaram incríveis.", marca: "Weasy", logo: "weasy", cheio: true, fonte: "Mensagem no WhatsApp, com pedido de renovação", print: "10" },
+  { texto: "Passando para dizer que nós amamos os vídeos! Todos estão aprovados. Muito obrigada pelos vídeos extras, foi um carinho que fez toda a diferença. Mais uma vez, parabéns! Os conteúdos ficaram incríveis.", marca: "Weasy", logo: "weasy", fonte: "Mensagem no WhatsApp, com pedido de renovação", print: "10" },
   { texto: "Uma das melhores que já trabalhei até agora. A qualidade do vídeo é absurda: roteiro, áudio, cenário, fluidez. A Yasmin é realmente muito boa no que faz!", marca: "Menocare", logo: "menocare", fonte: "Avaliação na plataforma", estrelas: 5, print: "13" },
   { texto: "Em todas as campanhas você tem se destacado demais. Sempre com excelentes entregas. Quando a marca pede indicação, eu sempre te indico.", marca: "Marca parceira", fonte: "Mensagem no WhatsApp", print: "07" },
   { texto: "Seguiu o briefing e o roteiro como foi combinado, entregou rápido e sempre realizou as alterações de forma solícita.", marca: "Crazy Candy Circus", logo: "crazy-candy-circus", fonte: "Rafael, avaliação verificada", estrelas: 5, print: "09" },
