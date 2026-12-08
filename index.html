@@ -135,9 +135,25 @@
 
   /* Trabalhos */
   .filtros{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
-  .filtros button{font-family:var(--sans);font-weight:600;font-size:.85rem;padding:9px 18px;border-radius:999px;border:2px dashed var(--borda);background:var(--papel);color:var(--choc);cursor:pointer;text-transform:capitalize}
+  .filtros button{font-family:var(--sans);font-weight:600;font-size:.85rem;padding:9px 18px;border-radius:999px;border:2px dashed var(--borda);background:var(--papel);color:var(--choc);cursor:pointer}
   .filtros button[aria-pressed="true"]{background:var(--rosa);color:var(--choc);border-style:solid;border-color:var(--rosa)}
-  .galeria{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .nb{margin-top:44px}
+  .nb-top{display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
+  .nb-top h3{font-family:var(--serif);font-weight:400;font-size:1.7rem;color:var(--vinho);line-height:1.1}
+  .nb-top small{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--suave)}
+  .nb-setas{margin-left:auto;display:flex;gap:8px}
+  .nb-setas button{width:38px;height:38px;border-radius:50%;border:1px solid var(--borda);background:var(--papel);color:var(--choc);font-size:1.05rem;cursor:pointer;line-height:1}
+  .nb-setas button:hover{background:var(--rosa);border-color:var(--rosa)}
+  .fileira{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 4px 16px;scrollbar-width:thin;scrollbar-color:var(--borda) transparent}
+  .so-um .fileira{flex-wrap:wrap;overflow:visible}
+  .vc{flex:0 0 auto;width:196px;scroll-snap-align:start}
+  .vc-box{position:relative;display:block;width:100%;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:var(--vinho);box-shadow:0 8px 22px rgba(59,42,36,.14);border:0;padding:0;cursor:pointer}
+  .vc-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .vc-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .vc-box .pl{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .2s}
+  .vc-box .pl::after{content:"";margin-left:4px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent var(--terra)}
+  .vc-box:hover .pl{transform:scale(1.1)}
+  .vc h4{font-family:var(--sans);font-weight:500;font-size:.95rem;color:var(--choc);margin-top:10px;line-height:1.25}
   .trab{padding:12px;text-decoration:none;display:block}
   .trab .ph{background:linear-gradient(165deg,var(--areia),var(--terra));color:rgba(255,255,255,.85)}
   .trab h3{font-size:.95rem;margin-top:10px}
@@ -250,7 +266,7 @@
     .dest,.serv,.result,.depo{grid-template-columns:1fr}
     .serv{max-width:460px;margin-left:auto;margin-right:auto}
     .dest{max-width:380px;margin:0 auto}
-    .galeria{grid-template-columns:repeat(2,1fr)}
+    .vc{width:150px}.nb-setas{display:none}.nb-top h3{font-size:1.45rem}
     .metricas{grid-template-columns:repeat(2,1fr)}
     .faixa-nums .metricas{row-gap:26px}.faixa-nums .metricas .card:nth-child(odd){border-left:0;padding-left:0}.faixa-nums .metricas strong{font-size:2.4rem}
     .ticker-in span{font-size:.95rem;padding:0 16px}
@@ -369,9 +385,9 @@
     <div class="wrap">
       <span class="chip">carimbo 03</span>
       <h2>Trabalhos por <em>nicho</em></h2>
-      <p class="lead">Escolha o nicho da sua marca e veja o que eu já criei por ali.</p>
+      <p class="lead">Escolha o nicho da sua marca e assista aos vídeos aqui mesmo, é só clicar.</p>
       <div class="filtros" id="filtros" role="group" aria-label="Filtrar trabalhos por nicho"></div>
-      <div class="galeria" id="galeria"></div>
+      <div id="galeria"></div>
     </div>
   </section>
 
@@ -526,23 +542,39 @@ const DESTAQUES = [
     titulo: "TÍTULO DO CONTEÚDO 03", contexto: "Marca e tipo de vídeo" }
 ];
 
-/* Nichos dos filtros */
-const NICHOS = ["beleza","skincare","moda","fitness","maternidade","pet","tech"];
-
-/* Trabalhos da galeria: confira o nicho de cada marca e troque o link "#" pelo vídeo */
-const TRABALHOS = [
-  { marca: "Weasy", nicho: "pet", link: "#" },
-  { marca: "Collum", nicho: "pet", link: "#" },
-  { marca: "HostGator", nicho: "tech", link: "#" },
-  { marca: "Clipa AI", nicho: "tech", link: "#" },
-  { marca: "Mercado Pago", nicho: "tech", link: "#" },
-  { marca: "Maybelline", nicho: "beleza", link: "#" },
-  { marca: "Grupo Boticário", nicho: "beleza", link: "#" },
-  { marca: "Samba Skincare", nicho: "skincare", link: "#" },
-  { marca: "Garnier", nicho: "skincare", link: "#" },
-  { marca: "Vila Veneza", nicho: "moda", link: "#" },
-  { marca: "Mulher em Forma", nicho: "fitness", link: "#" },
-  { marca: "Gagi Kids Brain", nicho: "maternidade", link: "#" }
+/* Vídeos por nicho, na ordem em que aparecem no site: [marca, código do vídeo no YouTube] */
+const NICHOS = [
+  { id: "beleza", nome: "Beleza", videos: [
+    ["Maybelline","8nGkP5-7u2U"],["Garnier","CMscAli_Dqs"],["Juliage","SshsUn3NS78"],["Maybelline","shBKZVLfmu4"],
+    ["Grupo Boticário","EmLgGGbqRSQ"],["Samba Skincare","DHJLr5KGqV0"],["Samba Skincare","UB0wI2WGCnI"],
+    ["Samba Skincare","TwoGK4a-f1A"],["Romany Parfum","Kji4CDiRDpM"]] },
+  { id: "bem-estar", nome: "Bem-estar & Autocuidado", videos: [
+    ["Innuvia","z_72nXkSPzM"],["Menocare","If4mvKfoKsQ"],["Menocare","lbu7nm2lzp4"],["Nutrado","qsbFqgFWlFE"],
+    ["Nutrino","DRz4Zd9mkNA"],["Nutrino","rohb9SW0T0M"],["Prócapz","9GfflMAuPX0"],["Vivaeh!","V5acp-mj3sY"]] },
+  { id: "cabelo", nome: "Cabelo", videos: [
+    ["Elseve","9Mps6eNfw8c"],["Elseve","UAmsdTgVn7c"],["Renuv Spa Hair","9Q2dhffrwaE"],["Yara Araújo","M_AFo1pFK-M"],
+    ["Liso Spa Hair · Experiência","of-jK4-VcGc"]] },
+  { id: "maternidade", nome: "Maternidade", videos: [
+    ["Open English Junior","jm-WGA7_FA0"],["Open English Junior","gSxFdSdn3DE"],["Onda Marinha","lZVrdi-w0iw"],
+    ["Onda Marinha","YeX43tbNmnI"],["Onda Marinha","Qmk9hecBdEY"],["Circo dos Dinossauros · Experiência","TJ5irPla4Po"],
+    ["Crazy Candy Circus","s8MSMoDSRt0"],["Gagi Kids Brain","HSwAbaiV7aU"],["Gagi Kids Brain","eT4SI8pp7e8"]] },
+  { id: "moda", nome: "Moda", videos: [
+    ["Villa Veneza","BIsaASUL6H4"],["Villa Veneza","6kLh0nmh-Dk"],["Villa Veneza","dZyQQAWgWGs"],
+    ["Villa Veneza","aCJjUpA2p1U"],["Villa Veneza","1teAPJR56DU"]] },
+  { id: "tech", nome: "Tech", videos: [
+    ["HostGator","5J75iRIcCZI"],["HostGator","_UTpTkPGIY8"],["HostGator","1nlFLAd0ub4"],
+    ["HostGator","rGg-mb--JUs"],["HostGator","J1g1IIVkrdE"]] },
+  { id: "pet", nome: "Pet", videos: [
+    ["Weasy","KuDMxbVzoVo"],["Weasy","EFpy0ShVgQU"],["Weasy","qHeJcz1YL08"],["Weasy","Qv42PzqvVdk"],
+    ["Weasy","5wpGRYwxgFs"],["Weasy","Jq4MLnHeoGY"],["Weasy","9oa2XDVfAXU"],["Weasy","MzcPObd5cGM"],
+    ["Collum","8TojY9bYOaQ"],["Boapapa","8q1R7menNck"]] },
+  { id: "casa", nome: "Casa & E-commerce", videos: [
+    ["Bianco","V8xVvgYps58"],["Hoomy","fJ1r3CjVS4M"],["Hoomy","ru4O0qO9JZc"]] },
+  { id: "canvas", nome: "Tech Canvas", videos: [
+    ["Roameo","hXztlXEeiL4"],["Roameo","98t9kJgekmk"],["Roameo","YhV82I4rVaM"],
+    ["GetTrade.ai","LY8XexFvcE4"],["GetTrade.ai","H6Y3esKJeo8"],["GetTrade.ai","MX_IskL0D8o"],
+    ["JobStep.io","GlaFtR1ffIs"],["JobStep.io","YfN7xbmgbxE"],["JobStep.io","0MLlsgq5jM0"],
+    ["Popmaker","ZjQK5VvTfjw"],["Popmaker","kfFGf17f8tg"]] }
 ];
 
 /* Serviços */
@@ -600,21 +632,41 @@ $('#dest').innerHTML = DESTAQUES.map((d, i) => `
     <h3>${d.titulo}</h3><p>${d.contexto}</p>
   </a>`).join('');
 
-/* Filtros e galeria */
-function galeria(n) {
-  $('#galeria').innerHTML = TRABALHOS.filter(t => n === 'todos' || t.nicho === n).map(t => `
-    <a class="trab card" href="${t.link}" ${t.link !== '#' ? 'target="_blank" rel="noopener"' : ''}>
-      <div class="ph r916">vídeo 9:16</div><h3>${t.marca}</h3><span>${t.nicho}</span>
-    </a>`).join('') || '<p>Em breve, trabalhos deste nicho por aqui.</p>';
-}
-$('#filtros').innerHTML = ['todos', ...NICHOS].map((n, i) =>
-  `<button type="button" data-n="${n}" aria-pressed="${i === 0}">${n}</button>`).join('');
+/* Filtros e galeria de vídeos por nicho */
+const cardVideo = ([marca, id]) => `
+  <div class="vc">
+    <button class="vc-box" type="button" data-id="${id}" data-m="${marca}" aria-label="Assistir vídeo da ${marca}">
+      <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="pl" aria-hidden="true"></span>
+    </button>
+    <h4>${marca}</h4>
+  </div>`;
+$('#galeria').innerHTML = NICHOS.map(n => `
+  <div class="nb" data-n="${n.id}">
+    <div class="nb-top"><h3>${n.nome}</h3><small>${n.videos.length} vídeos</small>
+      <div class="nb-setas"><button type="button" data-d="-1" aria-label="Anterior">←</button><button type="button" data-d="1" aria-label="Próximo">→</button></div>
+    </div>
+    <div class="fileira">${n.videos.map(cardVideo).join('')}</div>
+  </div>`).join('');
+$('#filtros').innerHTML = [{ id: 'todos', nome: 'Todos' }, ...NICHOS].map((n, i) =>
+  `<button type="button" data-n="${n.id}" aria-pressed="${i === 0}">${n.nome}</button>`).join('');
 $('#filtros').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   document.querySelectorAll('#filtros button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  galeria(b.dataset.n);
+  const um = b.dataset.n !== 'todos';
+  $('#galeria').classList.toggle('so-um', um);
+  document.querySelectorAll('.nb').forEach(x => x.hidden = um && x.dataset.n !== b.dataset.n);
 });
-galeria('todos');
+$('#galeria').addEventListener('click', e => {
+  const seta = e.target.closest('.nb-setas button');
+  if (seta) { const f = seta.closest('.nb').querySelector('.fileira'); f.scrollBy({ left: seta.dataset.d * 420, behavior: 'smooth' }); return; }
+  const box = e.target.closest('.vc-box'); if (!box || box.querySelector('iframe')) return;
+  /* só um vídeo toca por vez: devolve os outros para a capa */
+  document.querySelectorAll('.vc-box iframe').forEach(f => {
+    const o = f.parentElement;
+    o.innerHTML = `<img src="https://i.ytimg.com/vi/${o.dataset.id}/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="pl" aria-hidden="true"></span>`;
+  });
+  box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${box.dataset.id}?autoplay=1&rel=0&playsinline=1" title="Vídeo da ${box.dataset.m}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+});
 
 /* Serviços */
 const ICONES = {
