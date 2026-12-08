@@ -408,20 +408,20 @@
 .dest-vp{overflow:hidden}
 #destaques .dest{display:flex;grid-template-columns:none;gap:var(--g);max-width:none;margin:0;padding:0;overflow:visible;touch-action:pan-y;justify-content:flex-start}
 #destaques .dest.anim{transition:transform .45s ease}
-#destaques .vid{flex:0 0 290px;padding:0;background:none;border:0;box-shadow:none;text-align:center;transform:none!important}
+#destaques .vid{flex:0 0 210px;padding:0;background:none;border:0;box-shadow:none;text-align:center;transform:none!important}
 #destaques .vid .capa-d{border-radius:22px}
-#destaques .vid .num{font-size:1.8rem;margin-top:16px;color:var(--vinho)}
+#destaques .vid .num{font-size:1.55rem;margin-top:16px;color:var(--vinho)}
 #destaques .vid .rot{font-size:.9rem;letter-spacing:0;text-transform:none;color:var(--suave)}
-#destaques .vid h3{font-size:.95rem;margin-top:8px}
+#destaques .vid h3{font-family:var(--serif);font-weight:400;font-size:1.2rem;text-transform:uppercase;letter-spacing:.01em;margin:0 0 16px;color:var(--choc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #destaques .vid p{font-size:.84rem}
-.dest-seta{position:absolute;top:240px;z-index:3;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,253,249,.94);color:var(--choc);font-size:1.6rem;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(59,42,36,.22)}
+.dest-seta{position:absolute;top:215px;z-index:3;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,253,249,.94);color:var(--choc);font-size:1.6rem;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(59,42,36,.22)}
 .dest-seta.ant{left:12px}.dest-seta.prox{right:18px}
 .dest-seta:hover{background:var(--rosa)}
 @media (max-width:900px){
  .dest-grid{grid-template-columns:1fr;gap:30px}
  .dest-wrap{--g:14px}
- #destaques .vid{flex:0 0 62vw;max-width:250px}
- .dest-seta{width:42px;height:42px;font-size:1.4rem;top:34vw}
+ #destaques .vid{flex:0 0 48vw;max-width:210px}
+ .dest-seta{width:42px;height:42px;font-size:1.4rem;top:46vw}
  .dest-seta.prox{right:10px}
  .filtros{flex-wrap:nowrap;overflow-x:auto;margin:0 -4vw 22px;padding:2px 4vw 8px;scroll-snap-type:x proximity;scroll-padding:0 4vw;scrollbar-width:none}
  .filtros::-webkit-scrollbar{display:none}
@@ -795,9 +795,9 @@ $('#dest').innerHTML = DESTAQUES.map((d, i) => {
     : `<div class="ph r916">capa do vídeo 9:16<span class="play" aria-hidden="true"></span></div>`;
   return `
   <${d.yt ? 'div' : 'a'} class="vid card rv${d.yt ? ' dest-yt' : ''}" ${yt} aria-label="Assistir: ${d.titulo}">
+    <h3>${d.titulo}</h3>
     <div class="capa-d">${capa}${d.yt ? '<span class="pl" aria-hidden="true"></span>' : ''}</div>
     <div class="num">${d.numero}</div><div class="rot">${d.rotulo}</div>
-    <h3>${d.titulo}</h3><p>${d.contexto}</p>
   </${d.yt ? 'div' : 'a'}>`;
 }).join('');
 const abreDest = el => { const l = [...document.querySelectorAll('.dest-yt')]; lbAbrir(l, l.indexOf(el)); };
