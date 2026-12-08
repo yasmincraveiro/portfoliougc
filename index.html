@@ -183,7 +183,7 @@
   /* Serviços */
   .center{text-align:center}
   .center .lead{margin-left:auto;margin-right:auto}
-  .serv{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px;align-items:stretch}
+  .serv{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:44px;align-items:stretch}
   .scard{text-align:left;position:relative;display:flex;flex-direction:column;background:var(--papel);border:2px dashed var(--borda);border-radius:26px;padding:34px 32px}
   .scard .ico{width:34px;height:34px;color:var(--terra);margin-bottom:18px}
   .scard .ico svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -775,10 +775,12 @@ const NICHOS = [
 const SERVICOS = [
   { destaque: true, selo: "Mais pedido", icone: "alvo", titulo: "Criativos para tráfego",
     texto: "Ads pra Meta, TikTok e YouTube feitos pra baixar seu CPA.", itens: ["Meta", "TikTok", "YouTube"] },
-  { icone: "sacola", titulo: "UGC para e-commerce",
+  { icone: "sacola", titulo: "UGC para <span style=\"white-space:nowrap\">e-commerce</span>",
     texto: "Vídeo de produto com cara de cliente real, pra sua loja vender todo dia.", itens: ["Review", "Unboxing", "Uso real"] },
   { icone: "megafone", titulo: "Publi post",
-    texto: "Sua marca no meu perfil, falando com quem já confia em mim.", itens: ["Reels", "Stories", "TikTok"] }
+    texto: "Sua marca no meu perfil, falando com quem já confia em mim.", itens: ["Reels", "Stories", "TikTok"] },
+  { icone: "perfil", titulo: "Tech Canvas",
+    texto: "Crio perfis só para a sua marca ou app e posto vídeos no ritmo da campanha: 1, 2 ou mais por dia.", itens: ["TikTok", "Instagram", "YouTube", "Facebook"] }
 ];
 
 
@@ -907,7 +909,8 @@ document.addEventListener('keydown', e => {
 const ICONES = {
   alvo: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
   sacola: '<path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
-  megafone: '<path d="M4 10v4l10 4V6L4 10z"/><path d="M17 9a4 4 0 0 1 0 6"/><path d="M6 14l1 5h3l-1-4"/>'
+  megafone: '<path d="M4 10v4l10 4V6L4 10z"/><path d="M17 9a4 4 0 0 1 0 6"/><path d="M6 14l1 5h3l-1-4"/>',
+  perfil: '<circle cx="10" cy="8" r="4"/><path d="M2.5 20c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/><path d="M19 4v6M16 7h6"/>'
 };
 $('#serv').innerHTML = SERVICOS.map(s => `
   <article class="scard rv${s.destaque ? ' dest-card' : ''}">
@@ -1025,8 +1028,8 @@ var EN = {
  'Anterior':'Previous','Próximo':'Next','Vídeo anterior':'Previous video','Próximo vídeo':'Next video','Fechar':'Close','Pausar ou continuar o vídeo':'Pause or resume the video','Destaque':'Highlight','Vídeo':'Video',
  'Liso Spa Hair · Experiência':'Liso Spa Hair · Experience','Circo dos Dinossauros · Experiência':'Circo dos Dinossauros · Experience',
  'Mais pedido':'Most requested','Criativos para tráfego':'Traffic creatives','Ads pra Meta, TikTok e YouTube feitos pra baixar seu CPA.':'Ads for Meta, TikTok and YouTube made to lower your CPA.',
- 'UGC para e-commerce':'UGC for e-commerce','Vídeo de produto com cara de cliente real, pra sua loja vender todo dia.':'Product videos that look like a real customer, so your store sells every day.','Uso real':'Real use',
- 'Publi post':'Sponsored post','Sua marca no meu perfil, falando com quem já confia em mim.':'Your brand on my profile, talking to people who already trust me.','Quero esse':'I want this','Arraste pro lado e veja as opções':'Swipe sideways to see the options',
+ 'UGC para':'UGC for','Vídeo de produto com cara de cliente real, pra sua loja vender todo dia.':'Product videos that look like a real customer, so your store sells every day.','Uso real':'Real use',
+ 'Publi post':'Sponsored post','Sua marca no meu perfil, falando com quem já confia em mim.':'Your brand on my profile, talking to people who already trust me.','Quero esse':'I want this','Crio perfis só para a sua marca ou app e posto vídeos no ritmo da campanha: 1, 2 ou mais por dia.':'I create profiles just for your brand or app and post videos at the pace of the campaign: 1, 2 or more a day.','Instagram':'Instagram','Facebook':'Facebook','Arraste pro lado e veja as opções':'Swipe sideways to see the options',
  'Depoimentos':'Testimonials','Palavras de marcas que receberam vídeos feitos para chamar atenção e vender.':'Words from brands that received videos made to grab attention and sell.',
  'Depoimento anterior':'Previous testimonial','Próximo depoimento':'Next testimonial','Ver print':'View screenshot','Print do depoimento':'Testimonial screenshot',
  'Marca parceira':'Partner brand','Vídeo para curso online':'Online course video',
