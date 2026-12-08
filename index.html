@@ -149,7 +149,10 @@
   .vc{flex:0 0 auto;width:196px;scroll-snap-align:start}
   .vc-box{position:relative;display:block;width:100%;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:var(--vinho);box-shadow:0 8px 22px rgba(59,42,36,.14);border:0;padding:0;cursor:pointer}
   .vc-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .vc-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .vc-box iframe{position:absolute;left:0;top:-72px;width:100%;height:calc(100% + 144px);border:0;pointer-events:none}
+  .vc-box .ov{position:absolute;inset:0;z-index:2;background:transparent}
+  .vc-box .pl.off{display:none}
+  .vc-box.pausado .pl.off{display:grid}
   .vc-box .pl{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .2s}
   .vc-box .pl::after{content:"";margin-left:4px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent var(--terra)}
   .vc-box:hover .pl{transform:scale(1.1)}
@@ -659,13 +662,23 @@ $('#filtros').addEventListener('click', e => {
 $('#galeria').addEventListener('click', e => {
   const seta = e.target.closest('.nb-setas button');
   if (seta) { const f = seta.closest('.nb').querySelector('.fileira'); f.scrollBy({ left: seta.dataset.d * 420, behavior: 'smooth' }); return; }
-  const box = e.target.closest('.vc-box'); if (!box || box.querySelector('iframe')) return;
+  const box = e.target.closest('.vc-box'); if (!box || box.querySelector('iframe') || e.target.closest('.ov')) return;
   /* só um vídeo toca por vez: devolve os outros para a capa */
   document.querySelectorAll('.vc-box iframe').forEach(f => {
     const o = f.parentElement;
     o.innerHTML = `<img src="https://i.ytimg.com/vi/${o.dataset.id}/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="pl" aria-hidden="true"></span>`;
   });
-  box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${box.dataset.id}?autoplay=1&rel=0&playsinline=1" title="Vídeo da ${box.dataset.m}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  const id = box.dataset.id;
+  box.dataset.tocando = '1'; box.classList.remove('pausado');
+  box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&controls=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&cc_load_policy=0&disablekb=1&fs=0&enablejsapi=1&loop=1&playlist=${id}&origin=${location.origin}" title="Vídeo da ${box.dataset.m}" allow="autoplay; encrypted-media"></iframe><span class="ov" role="button" aria-label="Pausar ou continuar o vídeo"></span><span class="pl off" aria-hidden="true"></span>`;
+});
+/* pausar e continuar sem mostrar os controles do YouTube */
+$('#galeria').addEventListener('click', e => {
+  const ov = e.target.closest('.ov'); if (!ov) return;
+  const box = ov.parentElement, f = box.querySelector('iframe');
+  const tocando = box.dataset.tocando === '1';
+  f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: tocando ? 'pauseVideo' : 'playVideo', args: '' }), '*');
+  box.dataset.tocando = tocando ? '0' : '1'; box.classList.toggle('pausado', tocando);
 });
 
 /* Serviços */
