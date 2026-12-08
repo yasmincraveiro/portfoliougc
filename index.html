@@ -441,6 +441,20 @@ section{padding:56px 0}
  .vc{width:44vw;max-width:210px}
 }
 </style>
+<style id="serv-m">
+@media (max-width:900px){
+ .serv-vp{overflow:hidden;margin:0 -4vw;padding:20px 4vw 10px}
+ .serv{display:flex!important;grid-template-columns:none;gap:14px;margin:0!important;max-width:none!important;touch-action:pan-y;text-align:left}
+ .serv.anim{transition:transform .45s ease}
+ .serv .scard{flex:0 0 74vw;max-width:310px;padding:24px 22px;margin:0}
+ .scard h3{font-size:1.35rem;margin-bottom:8px}
+ .scard p{font-size:.95rem;margin-bottom:14px}
+ .scard ul{gap:5px;margin-bottom:20px}
+ .scard .btn{padding:11px 18px;font-size:.92rem}
+ .scard .ico{width:28px;height:28px;margin-bottom:12px}
+ .scard .badge{font-size:.7rem}
+}
+</style>
 </head>
 <body>
 
@@ -569,7 +583,7 @@ section{padding:56px 0}
     <div class="wrap center">
       <span class="chip">Serviços</span>
       <h2>O que podemos <em>criar</em> juntos?</h2>
-      <div class="serv" id="serv"></div>
+      <div class="serv-vp"><div class="serv" id="serv"></div></div>
     </div>
   </section>
 
@@ -1114,6 +1128,26 @@ if (LANG === 'en') aplicaIdioma();
   }
   fil.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && mq.matches) b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); });
   if (mq.addEventListener) mq.addEventListener('change', ajusta); ajusta();
+})();
+
+/* Celular: serviços em carrossel infinito */
+(function () {
+  var mq = matchMedia('(max-width:900px)'), tr = document.getElementById('serv'), busy = false, sx = null, t = null, arrasto = false, vis = true;
+  var passo = function () { return tr.firstElementChild.getBoundingClientRect().width + (parseFloat(getComputedStyle(tr).columnGap) || 14); };
+  function prox() { if (busy || !mq.matches) return; busy = true; tr.classList.add('anim'); tr.style.transform = 'translateX(' + (-passo()) + 'px)';
+    setTimeout(function () { tr.classList.remove('anim'); tr.appendChild(tr.firstElementChild); tr.style.transform = ''; busy = false; }, 470); }
+  function ant() { if (busy || !mq.matches) return; busy = true; tr.classList.remove('anim'); tr.insertBefore(tr.lastElementChild, tr.firstElementChild);
+    tr.style.transform = 'translateX(' + (-passo()) + 'px)'; void tr.offsetWidth; tr.classList.add('anim'); tr.style.transform = '';
+    setTimeout(function () { tr.classList.remove('anim'); busy = false; }, 470); }
+  function auto() { clearInterval(t); if (mq.matches && !reduz) t = setInterval(function () { if (vis) prox(); }, 4500); }
+  tr.addEventListener('pointerdown', function (e) { sx = e.clientX; clearInterval(t); });
+  tr.addEventListener('pointerup', function (e) { if (sx === null) return; var dx = e.clientX - sx; sx = null;
+    if (Math.abs(dx) > 40) { arrasto = true; setTimeout(function () { arrasto = false; }, 80); (dx < 0 ? prox : ant)(); } auto(); });
+  tr.addEventListener('pointercancel', function () { sx = null; auto(); });
+  tr.addEventListener('click', function (e) { if (arrasto) { e.preventDefault(); e.stopPropagation(); } }, true);
+  new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(tr);
+  if (mq.addEventListener) mq.addEventListener('change', function () { tr.style.transform = ''; tr.classList.remove('anim'); auto(); });
+  auto();
 })();
 </script>
 </body>
