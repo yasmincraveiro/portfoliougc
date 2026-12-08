@@ -126,6 +126,10 @@
   .dest{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
   .vid{display:block;text-decoration:none;padding:14px;transition:transform .25s}
   .vid:hover{transform:translateY(-6px) rotate(-.5deg)}
+  .dest-yt{cursor:pointer}
+  .capa-d{position:relative;border-radius:14px;overflow:hidden;background:var(--vinho)}
+  .capa-d .pl{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  .capa-d .pl::after{content:"";margin-left:4px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent var(--terra)}
   .vid .ph{position:relative;background:linear-gradient(170deg,#C9A98F,var(--vinho));color:rgba(255,255,255,.8)}
   .play{position:absolute;inset:0;margin:auto;width:66px;height:66px;border-radius:50%;background:var(--papel);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
   .play::after{content:"";border-left:18px solid var(--rosa);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
@@ -620,13 +624,21 @@ const lg = LOGOS.map(([n, f]) => `<div class="logo-c"><img src="${f}" alt="${n}"
 $('#logos').innerHTML = lg + lg;
 
 /* Destaques */
-$('#dest').innerHTML = DESTAQUES.map((d, i) => `
-  <a class="vid card rv" href="${d.link}" target="_blank" rel="noopener" aria-label="Assistir: ${d.titulo}">
-    ${d.capa ? `<img src="${d.capa}" alt="Capa do vídeo ${d.titulo}" style="aspect-ratio:9/16;object-fit:cover;border-radius:14px">`
-             : `<div class="ph r916">capa do vídeo 9:16<span class="play" aria-hidden="true"></span></div>`}
+$('#dest').innerHTML = DESTAQUES.map((d, i) => {
+  const yt = d.yt ? `data-id="${d.yt}" data-m="${d.titulo}" data-nome="Destaque" role="button" tabindex="0"` : `href="${d.link}" target="_blank" rel="noopener"`;
+  const capa = d.yt ? `<img src="https://i.ytimg.com/vi/${d.yt}/hqdefault.jpg" alt="Capa do vídeo ${d.titulo}" style="aspect-ratio:9/16;object-fit:cover;border-radius:14px;width:100%">`
+    : d.capa ? `<img src="${d.capa}" alt="Capa do vídeo ${d.titulo}" style="aspect-ratio:9/16;object-fit:cover;border-radius:14px">`
+    : `<div class="ph r916">capa do vídeo 9:16<span class="play" aria-hidden="true"></span></div>`;
+  return `
+  <${d.yt ? 'div' : 'a'} class="vid card rv${d.yt ? ' dest-yt' : ''}" ${yt} aria-label="Assistir: ${d.titulo}">
+    <div class="capa-d">${capa}${d.yt ? '<span class="pl" aria-hidden="true"></span>' : ''}</div>
     <div class="num">${d.numero}</div><div class="rot">${d.rotulo}</div>
     <h3>${d.titulo}</h3><p>${d.contexto}</p>
-  </a>`).join('');
+  </${d.yt ? 'div' : 'a'}>`;
+}).join('');
+const abreDest = el => { const l = [...document.querySelectorAll('.dest-yt')]; lbAbrir(l, l.indexOf(el)); };
+$('#dest').addEventListener('click', e => { const c = e.target.closest('.dest-yt'); if (c) abreDest(c); });
+$('#dest').addEventListener('keydown', e => { const c = e.target.closest('.dest-yt'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abreDest(c); } });
 
 /* Filtros e galeria de vídeos por nicho */
 const cardVideo = ([marca, id]) => `
@@ -656,7 +668,7 @@ let lbLista = [], lbPos = 0, lbTocando = true;
 const lb = $('#lb');
 function lbAbrir(lista, pos) {
   lbLista = lista; lbPos = (pos + lista.length) % lista.length; lbTocando = true;
-  const box = lista[lbPos], id = box.dataset.id, nicho = box.closest('.nb').dataset.nome;
+  const box = lista[lbPos], id = box.dataset.id, nicho = (box.closest('.nb') || box).dataset.nome || 'Destaque';
   lb.innerHTML = `
     <div class="lb-info"><small>${nicho}</small><b>${box.dataset.m}</b></div>
     <button class="lb-x" type="button" aria-label="Fechar">×</button>
