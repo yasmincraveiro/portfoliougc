@@ -604,6 +604,7 @@ const RESULTADOS = [
 /* Depoimentos */
 const DEPOIMENTOS = [
   { texto: "Recebemos vários roteiros feitos por IA e quase nenhum deles foi editado. O seu cuidado, roteiro e gravação ficaram muito bons!", marca: "Marca parceira", fonte: "Mensagem no WhatsApp", print: "12" },
+  { texto: "Passando para dizer que nós amamos os vídeos! Todos estão aprovados. Muito obrigada pelos vídeos extras, foi um carinho que fez toda a diferença. Mais uma vez, parabéns! Os conteúdos ficaram incríveis.", marca: "Weasy", fonte: "Mensagem no WhatsApp" },
   { texto: "Uma das melhores que já trabalhei até agora. A qualidade do vídeo é absurda: roteiro, áudio, cenário, fluidez. A Yasmin é realmente muito boa no que faz!", marca: "Marca parceira", fonte: "Avaliação na plataforma", estrelas: 5, print: "13" },
   { texto: "Em todas as campanhas você tem se destacado demais. Sempre com excelentes entregas. Quando a marca pede indicação, eu sempre te indico.", marca: "Marca parceira", fonte: "Mensagem no WhatsApp", print: "07" },
   { texto: "Seguiu o briefing e o roteiro como foi combinado, entregou rápido e sempre realizou as alterações de forma solícita.", marca: "Rafael", fonte: "Avaliação verificada", estrelas: 5, print: "09" },
@@ -740,7 +741,7 @@ $('#depo').innerHTML = DEPOIMENTOS.map((d, i) => `
     ${d.estrelas ? `<div class="estr" aria-label="${d.estrelas} de 5 estrelas">${'★'.repeat(d.estrelas)}</div>` : ''}
     <blockquote>${d.texto}</blockquote>
     <figcaption><cite>${d.marca}<small>${d.fonte}</small></cite>
-      <button type="button" class="ver-print" data-i="${i}">Ver print</button></figcaption>
+      ${d.print ? `<button type="button" class="ver-print" data-i="${i}">Ver print</button>` : ''}</figcaption>
   </figure>`).join('');
 const lbp = $('#lbp');
 $('#depo').addEventListener('click', e => {
