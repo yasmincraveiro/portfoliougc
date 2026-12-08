@@ -370,16 +370,55 @@
  .faixa-nums .metricas span{font-size:.55rem;letter-spacing:.05em;margin-top:6px}
 }
 </style><style id="abas-css">
-.trab,.abas{display:none}
+.logo{font-weight:400;letter-spacing:.01em}
+.logo em{font-style:normal}
+.logo b{color:var(--rosa);font-weight:400}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
+.links{justify-self:center;gap:34px}
+.links a{font-size:1rem}
+.nav-dir{justify-self:end;display:flex;align-items:center;gap:14px}
+.lang{display:inline-flex;border:1.5px solid var(--borda);border-radius:999px;padding:3px;background:rgba(255,253,249,.6)}
+.lang button{font-family:var(--sans);font-weight:600;font-size:.78rem;letter-spacing:.04em;border:0;background:none;color:var(--suave);padding:7px 13px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--choc);color:#fff}
+.trab{display:inline-block;background:var(--choc);color:#fff;text-decoration:none;font-weight:500;font-size:.95rem;padding:11px 22px;border-radius:999px;white-space:nowrap;transition:background .2s}
+.trab:hover{background:var(--vinho)}
+.abas{display:none}
 @media (max-width:900px){
  .burger,.links{display:none!important}
- .nav{display:flex;justify-content:space-between;align-items:center}
- .trab{display:inline-block;background:var(--choc);color:#fff;text-decoration:none;font-weight:500;font-size:.92rem;padding:12px 18px;border-radius:999px;white-space:nowrap}
+ .nav{display:flex;justify-content:space-between;gap:8px}
+ .logo{font-size:1.12rem;white-space:nowrap}
+ .nav-dir{gap:8px}
+ .lang button{padding:6px 9px;font-size:.72rem}
+ .trab{font-size:.8rem;padding:10px 13px}
  .abas{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(246,241,234,.96);backdrop-filter:blur(10px);border-top:1px solid var(--borda);padding:8px 4px calc(10px + env(safe-area-inset-bottom));justify-content:space-around}
  .abas a{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--suave);font-size:.74rem;font-weight:500}
  .abas svg{width:26px;height:26px}
  .abas a.on{color:var(--terra)}
  body{padding-bottom:78px}
+}
+@media (max-width:380px){.logo{font-size:1rem}.trab{font-size:.74rem;padding:9px 10px}.lang button{padding:5px 7px}}
+</style>
+<style id="dest-novo">
+.dest{grid-template-columns:repeat(3,minmax(0,250px));justify-content:center;gap:28px;margin-top:8px}
+.vid{padding:10px}
+.vid .num{font-size:1.9rem;margin-top:12px}
+.vid h3{font-size:.98rem}
+.vid p{font-size:.84rem}
+.dest-lead{max-width:640px}
+#destaques h2{text-wrap:balance}
+@media (max-width:900px){
+ .dest{display:flex;grid-template-columns:none;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;max-width:none;margin:0 -4vw;padding:6px 4vw 14px;scroll-padding:0 4vw;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ .dest::-webkit-scrollbar{display:none}
+ .dest .vid{flex:0 0 58%;max-width:240px;scroll-snap-align:start}
+ .filtros{flex-wrap:nowrap;overflow-x:auto;margin:0 -4vw 22px;padding:2px 4vw 8px;scroll-snap-type:x proximity;scroll-padding:0 4vw;scrollbar-width:none}
+ .filtros::-webkit-scrollbar{display:none}
+ .filtros button{flex:0 0 auto;white-space:nowrap;scroll-snap-align:center}
+ .filtros button[data-n="todos"]{display:none}
+ .nb{margin-top:10px}
+ .so-um .fileira{flex-wrap:nowrap;overflow-x:auto}
+ .fileira{margin:0 -4vw;padding:4px 4vw 16px;scroll-padding:0 4vw;scrollbar-width:none}
+ .fileira::-webkit-scrollbar{display:none}
+ .vc{width:44vw;max-width:210px}
 }
 </style>
 </head>
@@ -387,16 +426,17 @@
 
 <header>
   <div class="wrap nav">
-    <a href="#topo" class="logo">Yasmin <em>Craveiro</em></a>
-    <a href="#contato" class="trab">Trabalhe comigo</a>
-    <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <a href="#topo" class="logo">Yasmin Craveiro<b>.</b></a>
     <ul class="links" id="menu">
-      <li><a href="#sobre">sobre</a></li>
-      <li><a href="#destaques">destaques</a></li>
-      <li><a href="#trabalhos">nichos</a></li>
-      <li><a href="#servicos">serviços</a></li>
-      <li><a href="#contato" class="btn btn-p">contato</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#trabalhos">Categorias</a></li>
+      <li><a href="#contato">Contato</a></li>
     </ul>
+    <div class="nav-dir">
+      <div class="lang" role="group" aria-label="Idioma"><button type="button" data-l="pt" aria-pressed="true">PT</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+      <a href="#contato" class="trab">Trabalhe comigo</a>
+    </div>
   </div>
 </header>
 <nav class="abas" aria-label="Menu"><a href="#topo" data-s="topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Início</span></a><a href="#destaques" data-s="destaques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l13 8-13 8z"/></svg><span>Vídeos</span></a><a href="#servicos" data-s="servicos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span>Serviços</span></a><a href="#sobre" data-s="sobre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Sobre</span></a><a href="#contato" data-s="contato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.7 7.1L3 21l1.9-6.1A8 8 0 1 1 21 12z"/></svg><span>Contato</span></a></nav>
@@ -478,9 +518,9 @@
   <!-- 3. CONTEÚDOS DE DESTAQUE -->
   <section id="destaques">
     <div class="wrap">
-      <span class="chip">Destaques</span>
-      <h2>Conteúdos de <em>destaque</em></h2>
-      <p class="lead">Os três vídeos que eu mostro primeiro para qualquer marca.</p>
+      <span class="chip">Conteúdos que estouraram</span>
+      <h2>Vídeos que <em>pararam</em> o scroll</h2>
+      <p class="lead dest-lead">Vídeos que criei e que as marcas postaram nos próprios perfis, com alcance de centenas de milhares de views.</p>
       <div class="dest" id="dest"></div>
     </div>
   </section>
@@ -712,7 +752,7 @@ const EMAIL = "contato@yasmincraveiro.com";
 /* ============ A partir daqui, não precisa mexer ============ */
 const $ = s => document.querySelector(s);
 const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fmt = (v, d) => v.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const fmt = (v, d) => v.toLocaleString(typeof LANG !== 'undefined' && LANG === 'en' ? 'en-US' : 'pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
 
 /* Números da capa (os três primeiros) */
 $('#miniNums').innerHTML = METRICAS.slice(0, 3).map(m =>
@@ -783,6 +823,7 @@ function lbAbrir(lista, pos) {
     </div>
     <button class="lb-s prox" type="button" aria-label="Próximo vídeo">→</button>`;
   lb.hidden = false; lb.classList.add('on'); document.body.style.overflow = 'hidden';
+  if (typeof traduz === 'function' && LANG === 'en') traduz(lb);
   lb.querySelector('.lb-x').focus();
 }
 function lbFechar() { lb.classList.remove('on'); lb.hidden = true; lb.innerHTML = ''; document.body.style.overflow = ''; }
@@ -828,7 +869,7 @@ $('#serv').innerHTML = SERVICOS.map(s => `
 $('#metricas').innerHTML = METRICAS.map((m, i) =>
   `<div class="card rv"><strong data-i="${i}">${m.pre}${fmt(reduz ? m.valor : 0, m.dec)}${m.suf}</strong><span>${m.rotulo}</span></div>`).join('');
 $('#depo').innerHTML = DEPOIMENTOS.map((d, i) => `
-  <figure class="card">
+  <figure class="card" data-i="${i}">
     <span class="logo-d${d.cheio ? ' cheio' : ''}">${d.logo ? `<img src="logos/${d.logo}.webp" alt="${d.marca}">` : d.marca.charAt(0)}</span>
     <cite>${d.marca}</cite>
     ${d.estrelas ? `<div class="estr" aria-label="${d.estrelas} de 5 estrelas">${'★'.repeat(d.estrelas)}</div>` : ''}
@@ -881,17 +922,6 @@ const io = new IntersectionObserver(es => es.forEach(e => {
 }), { threshold: .15 });
 document.querySelectorAll('.rv').forEach(el => reduz ? el.classList.add('in') : io.observe(el));
 
-/* Menu sanduíche */
-const burger = $('.burger'), menu = $('#menu');
-burger.addEventListener('click', () => {
-  const on = menu.classList.toggle('on');
-  burger.setAttribute('aria-expanded', on);
-  burger.setAttribute('aria-label', on ? 'Fechar menu' : 'Abrir menu');
-});
-menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-  menu.classList.remove('on'); burger.setAttribute('aria-expanded', false);
-}));
-
 /* Formulário de contato: abre o e-mail com a mensagem pronta e mostra a confirmação */
 $('#formContato').addEventListener('submit', e => {
   e.preventDefault();
@@ -911,6 +941,138 @@ function f(){var y=window.scrollY+window.innerHeight*0.4,cur='topo';ids.forEach(
 if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4)cur='contato';
 a.forEach(function(x){x.classList.toggle('on',x.dataset.s===cur)})}
 addEventListener('scroll',f,{passive:true});f()})();
+</script>
+<script>
+/* ============ IDIOMA: PT / EN ============ */
+var LANG = 'pt';
+try { var q = new URLSearchParams(location.search).get('lang'); LANG = (q === 'en' || q === 'pt') ? q : (localStorage.getItem('lang') || 'pt'); } catch (e) {}
+if (LANG !== 'en') LANG = 'pt';
+
+var EN = {
+ 'Sobre':'About','Serviços':'Services','Categorias':'Categories','Contato':'Contact','Trabalhe comigo':'Work with me',
+ 'Idioma':'Language','Menu':'Menu','Início':'Home','Vídeos':'Videos',
+ 'UGC Creator · Rio de Janeiro · Disponível 2027':'UGC Creator · Rio de Janeiro · Available 2027',
+ 'Do gancho ao CTA, cada cena pensada para fazer o cliente parar, assistir e comprar.':'From hook to CTA, every scene designed to make the customer stop, watch and buy.',
+ 'Quero criar com a Yas':'I want to create with Yas','Saiba mais':'Learn more',
+ 'campanhas':'campaigns','Mais de 68 campanhas':'Over 68 campaigns','prazer, sou a Yas':"nice to meet you, I'm Yas",
+ 'Contrato recorrente':'Recurring contract','com marcas':'with brands','+1,3M views':'+1.3M views','somadas em campanhas':'combined across campaigns',
+ '+80 vídeos':'+80 videos','+55 marcas':'+55 brands',
+ 'Yasmin Craveiro, UGC Creator, sorrindo de blazer off-white':'Yasmin Craveiro, UGC Creator, smiling in an off-white blazer',
+ 'Criativos de Alta Performance':'High-Performance Creatives','Roteiros Estratégicos':'Strategic Scripts','Fotos Lifestyle':'Lifestyle Photos','Conteúdo E-commerce':'E-commerce Content','Publipost':'Sponsored Posts','UGC de Conversão':'Conversion UGC',
+ 'vídeos entregues':'videos delivered','marcas atendidas':'brands served','views somadas':'combined views','campanhas pagas':'paid campaigns',
+ 'Sobre mim':'About me','Roteiro aprovado antes de gravar':'Script approved before filming','Até 2 rodadas de ajuste inclusas':'Up to 2 revision rounds included','Entrega em 7 a 10 dias':'Delivery in 7 to 10 days',
+ '+55 marcas parceiras':'55+ partner brands','Rio de Janeiro · Brasil':'Rio de Janeiro · Brazil','Fale comigo':'Talk to me',
+ 'Yasmin Craveiro sorrindo à mesa de trabalho, com notebook':'Yasmin Craveiro smiling at her desk, with a laptop',
+ 'Marcas que confiam no meu trabalho':'Brands that trust my work',
+ 'Conteúdos que estouraram':'Content that blew up',
+ 'Vídeos que criei e que as marcas postaram nos próprios perfis, com alcance de centenas de milhares de views.':'Videos I created that brands posted on their own profiles, reaching hundreds of thousands of views.',
+ 'views no reels':'reels views','views no TikTok':'TikTok views','Vídeo em destaque':'Featured video','Bem-estar & Autocuidado':'Wellness & Self-care','Beleza':'Beauty','UGC no TikTok':'UGC on TikTok',
+ 'Navegue pelos nichos. Cada linha é uma especialidade. Deslize pro lado pra ver mais.':'Browse the niches. Each row is a specialty. Swipe sideways to see more.',
+ 'Filtrar trabalhos por nicho':'Filter work by niche','Todos':'All','Cabelo':'Hair','Maternidade':'Motherhood','Moda':'Fashion','Casa & E-commerce':'Home & E-commerce',
+ 'Anterior':'Previous','Próximo':'Next','Vídeo anterior':'Previous video','Próximo vídeo':'Next video','Fechar':'Close','Pausar ou continuar o vídeo':'Pause or resume the video','Destaque':'Highlight','Vídeo':'Video',
+ 'Liso Spa Hair · Experiência':'Liso Spa Hair · Experience','Circo dos Dinossauros · Experiência':'Circo dos Dinossauros · Experience',
+ 'Mais pedido':'Most requested','Criativos para tráfego':'Traffic creatives','Ads pra Meta, TikTok e YouTube feitos pra baixar seu CPA.':'Ads for Meta, TikTok and YouTube made to lower your CPA.',
+ 'UGC para e-commerce':'UGC for e-commerce','Vídeo de produto com cara de cliente real, pra sua loja vender todo dia.':'Product videos that look like a real customer, so your store sells every day.','Uso real':'Real use',
+ 'Publi post':'Sponsored post','Sua marca no meu perfil, falando com quem já confia em mim.':'Your brand on my profile, talking to people who already trust me.','Quero esse':'I want this',
+ 'Depoimentos':'Testimonials','Palavras de marcas que receberam vídeos feitos para chamar atenção e vender.':'Words from brands that received videos made to grab attention and sell.',
+ 'Depoimento anterior':'Previous testimonial','Próximo depoimento':'Next testimonial','Ver print':'View screenshot','Print do depoimento':'Testimonial screenshot',
+ 'Marca parceira':'Partner brand','Vídeo para curso online':'Online course video',
+ 'Me conta sobre a sua marca e o que você precisa. Respondo em até 48h.':'Tell me about your brand and what you need. I reply within 48h.',
+ 'Seu nome':'Your name','Seu e-mail':'Your email','Marca ou empresa':'Brand or company','Mensagem':'Message','Marca / empresa':'Brand / company','seu@email.com':'you@email.com',
+ 'O que você precisa? Formato, prazo, quantidade...':'What do you need? Format, deadline, quantity...','Enviar mensagem':'Send message',
+ 'Recebido!':'Received!','Abri o seu e-mail com a mensagem pronta. É só enviar que eu respondo em até 48h.':"I opened your email app with the message ready. Just send it and I'll reply within 48h.",
+ 'Redes sociais':'Social media','Yasmin Craveiro sorrindo':'Yasmin Craveiro smiling'
+};
+var EN_RULES = [
+ [/^(\d+) vídeos$/, '$1 videos'], [/^\+(\d+) mil$/, '+$1K'], [/^Assistir: (.*)$/, 'Watch: $1'], [/^Capa do vídeo (.*)$/, 'Video cover: $1'],
+ [/^Assistir vídeo da (.*)$/, 'Watch $1 video'], [/^Vídeo da (.*)$/, '$1 video'], [/^(\d) de 5 estrelas$/, '$1 out of 5 stars'],
+ [/^Print do depoimento de (.*)$/, 'Testimonial screenshot from $1']
+];
+var EN_HTML = [
+ ['.hero h1', 'Creating videos that <em>sell</em>'],
+ ['#sobre h2', "Hi, I'm <em>Yas Craveiro</em>"],
+ ['#sobre .sobre-txt p:nth-of-type(1)', "I'm <strong>38</strong>, a <strong>UGC Creator</strong> in <strong>Rio de Janeiro</strong>, a mom and married, and that real routine is where my videos come from. In just over a year, I've delivered <strong>80+ videos</strong> for <strong>55+ brands</strong>, from traditional UGC to Canvas, in Brazil and abroad. Before filming, I study the product, the audience and the brief, and plan <strong>every scene from hook to CTA</strong> to make the customer stop, watch and buy."],
+ ['#sobre .sobre-txt p:nth-of-type(2)', "That's <strong>68 paid campaigns</strong>, over <strong>1.3M views</strong> combined and brands that come back: <strong>Weasy renewed my monthly package</strong> after 4 months in a row, and I joined <strong>HostGator's influencer hub</strong>. I've also created for brands like Mercado Pago, L'Oréal, Grupo Boticário and Maybelline."],
+ ['#destaques h2', 'Videos that <em>stopped</em> the scroll'],
+ ['#trabalhos h2', 'What kind of <em>content</em> do you need?'],
+ ['#servicos h2', 'What can we <em>create</em> together?'],
+ ['#depoimentos h2', 'What they say about the <em>work</em>'],
+ ['#contato h2', 'Ready to make your next <em>creative</em>?']
+];
+var FONTE_EN = {'Mensagem no WhatsApp':'WhatsApp message','Avaliação na plataforma':'Platform review','Mensagem no WhatsApp, com pedido de renovação':'WhatsApp message, with a renewal request','Rafael, avaliação verificada':'Rafael, verified review','Mensagem na plataforma':'Platform message'};
+var DEPO_EN = [
+ 'We received several AI-generated scripts and almost none of them were edited. Your care, script and filming turned out really good!',
+ 'We loved the result! The creator understood the brand\'s proposal very well and presented the product in a natural, elegant and engaging way. The content was very well produced and aligned with the brief. It was a great experience working with her!',
+ 'Just letting you know we loved the videos! All approved. Thank you so much for the extra videos, it was a thoughtful touch that made all the difference. Congratulations again! The content turned out amazing.',
+ 'One of the best I\'ve worked with so far. The video quality is outstanding: script, audio, setting, flow. Yasmin is really great at what she does!',
+ 'In every campaign you have stood out so much. Always excellent deliveries. When the brand asks for a recommendation, I always recommend you.',
+ 'Followed the brief and the script as agreed, delivered fast and always made the changes willingly.',
+ 'We loved her work. She delivered more than expected, very attentive, gave us so much.',
+ 'What beautiful videos! You took care to show the details up close. Thank you for this partnership!',
+ 'They praised your work. At Nutrino, your video was a highlight.',
+ 'Rodrigo asked me to congratulate you and say that you are very good. It turned out wonderful, seriously.',
+ 'Congratulations on the work, it turned out excellent. Very professional and great editing.',
+ 'Wonderful!',
+ 'My God, you nailed it!'
+];
+
+var ORIG = new WeakMap();
+function trStr(str) {
+  var k = str.trim(); if (!k) return str;
+  var r = EN[k];
+  if (r === undefined) for (var i = 0; i < EN_RULES.length; i++) if (EN_RULES[i][0].test(k)) { r = k.replace(EN_RULES[i][0], EN_RULES[i][1]); break; }
+  return r === undefined ? str : str.replace(k, r);
+}
+function traduz(root) {
+  root = root || document.body;
+  var en = LANG === 'en', w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+    var t = n.parentNode && n.parentNode.nodeName; return (t === 'SCRIPT' || t === 'STYLE' || t === 'NOSCRIPT') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } }), nodes = [];
+  while (w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach(function (n) {
+    if (!ORIG.has(n)) ORIG.set(n, n.nodeValue);
+    var o = ORIG.get(n), v = en ? trStr(o) : o; if (n.nodeValue !== v) n.nodeValue = v;
+  });
+  var el = root.querySelectorAll ? root.querySelectorAll('[alt],[aria-label],[placeholder],[title]') : [];
+  Array.prototype.forEach.call(el, function (e) {
+    ['alt', 'aria-label', 'placeholder', 'title'].forEach(function (a) {
+      if (!e.hasAttribute(a)) return;
+      var key = 'pt_' + a.replace('-', '_'); if (!(key in e.dataset)) e.dataset[key] = e.getAttribute(a);
+      var o = e.dataset[key], v = en ? trStr(o) : o; if (e.getAttribute(a) !== v) e.setAttribute(a, v);
+    });
+  });
+}
+function aplicaIdioma() {
+  var en = LANG === 'en';
+  document.documentElement.lang = en ? 'en' : 'pt-BR';
+  document.title = en ? 'Yasmin Craveiro · UGC Portfolio' : 'Yasmin Craveiro · Portfólio UGC';
+  EN_HTML.forEach(function (p) { var e = document.querySelector(p[0]); if (!e) return; if (!('pt' in e.dataset)) e.dataset.pt = e.innerHTML; e.innerHTML = en ? p[1] : e.dataset.pt; });
+  document.querySelectorAll('#depo figure').forEach(function (f) {
+    var i = +f.dataset.i, d = DEPOIMENTOS[i];
+    f.querySelector('blockquote').textContent = en ? DEPO_EN[i] : d.texto;
+    var fo = f.querySelector('.fonte'); fo.textContent = en ? (FONTE_EN[d.fonte] || d.fonte) : d.fonte;
+  });
+  traduz(document.body);
+  document.querySelectorAll('#metricas strong[data-i]').forEach(function (n) { var m = METRICAS[n.dataset.i]; n.textContent = m.pre + fmt(m.valor, m.dec) + m.suf; });
+  document.querySelectorAll('a[href*="wa.me"]').forEach(function (a) {
+    a.href = a.href.replace(/text=[^&]*/, 'text=' + (en ? 'Hi%2C%20Yas!%20I%20found%20you%20through%20your%20portfolio.' : 'Oi%2C%20Yas!%20Vim%20pelo%20seu%20portf%C3%B3lio.')); });
+  document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === LANG); });
+}
+document.querySelectorAll('.lang button').forEach(function (b) {
+  b.addEventListener('click', function () { LANG = b.dataset.l; try { localStorage.setItem('lang', LANG); } catch (e) {} aplicaIdioma(); });
+});
+if (LANG === 'en') aplicaIdioma();
+
+/* Celular: uma categoria por vez, escolhida no carrossel de categorias */
+(function () {
+  var mq = matchMedia('(max-width:900px)'), fil = document.getElementById('filtros');
+  function ajusta() {
+    if (!mq.matches) return;
+    var at = fil.querySelector('button[aria-pressed="true"]');
+    if (!at || at.dataset.n === 'todos') { var p = fil.querySelector('button[data-n]:not([data-n="todos"])'); if (p) p.click(); }
+  }
+  fil.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && mq.matches) b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); });
+  if (mq.addEventListener) mq.addEventListener('change', ajusta); ajusta();
+})();
 </script>
 </body>
 </html>
