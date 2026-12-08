@@ -251,12 +251,6 @@
   .foot nav{display:flex;gap:18px}
 
   /* Card de captura */
-  .modal{position:fixed;inset:0;background:rgba(59,42,36,.6);display:none;place-items:center;z-index:100;padding:20px}
-  .modal.on{display:grid}
-  .modal .card{max-width:420px;width:100%;padding:34px;position:relative;border-color:var(--terra)}
-  .modal h2{font-size:1.9rem}
-  .modal form{display:grid;gap:12px;margin-top:14px}
-  .fechar{position:absolute;top:10px;right:12px;background:none;border:0;font-size:1.6rem;cursor:pointer;width:40px;height:40px;color:var(--choc)}
 
 
   /* Animação de entrada */
@@ -473,21 +467,6 @@
     </nav>
   </div>
 </footer>
-
-<!-- CARD DE CAPTURA -->
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTit">
-  <div class="card">
-    <button class="fechar" id="fechar" aria-label="Fechar">×</button>
-    <span class="chip">portfólio</span>
-    <h2 id="modalTit">Quer meu portfólio <em>completo?</em></h2>
-    <form id="formKit">
-      <label>Nome<input name="nome" required autocomplete="name"></label>
-      <label>E-mail<input name="email" type="email" required autocomplete="email"></label>
-      <button class="btn btn-p" type="submit">Quero receber</button>
-    </form>
-    <p class="ok" id="okKit" role="status">Prontinho! Abri o seu e-mail com o pedido. É só enviar que eu te mando o portfólio completo.</p>
-  </div>
-</div>
 
 <script>
 /* ============ DADOS: edite aqui sem mexer no HTML ============ */
@@ -774,25 +753,6 @@ $('#formContato').addEventListener('submit', e => {
   window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Parceria UGC: ' + d.get('nome'))}&body=${encodeURIComponent(corpo)}`;
   e.target.style.display = 'none';
   $('#okContato').classList.add('on'); $('#okContato').focus();
-});
-
-/* Card de captura: aparece depois de 7 segundos, uma vez por visita */
-const modal = $('#modal');
-function abre() { modal.classList.add('on'); $('#fechar').focus(); }
-function fecha() { modal.classList.remove('on'); }
-try {
-  if (!sessionStorage.getItem('kitVisto')) {
-    setTimeout(() => { abre(); sessionStorage.setItem('kitVisto', '1'); }, 7000);
-  }
-} catch (err) {}
-$('#fechar').addEventListener('click', fecha);
-modal.addEventListener('click', e => { if (e.target === modal) fecha(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') fecha(); });
-$('#formKit').addEventListener('submit', e => {
-  e.preventDefault();
-  const d = new FormData(e.target);
-  window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Quero o portfólio completo')}&body=${encodeURIComponent('Nome: ' + d.get('nome') + '\nE-mail: ' + d.get('email'))}`;
-  e.target.style.display = 'none'; $('#okKit').classList.add('on');
 });
 
 /* Ano automático */
