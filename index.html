@@ -730,7 +730,7 @@ $('#logos').innerHTML = lg + lg;
 /* Destaques */
 $('#dest').innerHTML = DESTAQUES.map((d, i) => {
   const yt = d.yt ? `data-id="${d.yt}" data-m="${d.titulo}" data-nome="Destaque" role="button" tabindex="0"` : `href="${d.link}" target="_blank" rel="noopener"`;
-  const capa = d.yt ? `<img src="https://i.ytimg.com/vi/${d.yt}/hqdefault.jpg" alt="Capa do vídeo ${d.titulo}" style="aspect-ratio:9/16;object-fit:cover;border-radius:14px;width:100%">`
+  const capa = d.yt ? `<img src="https://i.ytimg.com/vi/${d.yt}/maxresdefault.jpg" onload="if(this.naturalWidth<300&&!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('maxresdefault','hqdefault')}" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('maxresdefault','hqdefault')}" alt="Capa do vídeo ${d.titulo}" style="aspect-ratio:9/16;object-fit:cover;border-radius:14px;width:100%">`
     : d.capa ? `<img src="${d.capa}" alt="Capa do vídeo ${d.titulo}" style="aspect-ratio:9/16;object-fit:cover;border-radius:14px">`
     : `<div class="ph r916">capa do vídeo 9:16<span class="play" aria-hidden="true"></span></div>`;
   return `
@@ -748,7 +748,7 @@ $('#dest').addEventListener('keydown', e => { const c = e.target.closest('.dest-
 const cardVideo = ([marca, id]) => `
   <div class="vc">
     <button class="vc-box" type="button" data-id="${id}" data-m="${marca}" aria-label="Assistir vídeo da ${marca}">
-      <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="pl" aria-hidden="true"></span>
+      <img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" onload="if(this.naturalWidth<300&&!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('maxresdefault','hqdefault')}" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('maxresdefault','hqdefault')}" alt="" loading="lazy" decoding="async"><span class="pl" aria-hidden="true"></span>
     </button>
     <h4>${marca}</h4>
   </div>`;
