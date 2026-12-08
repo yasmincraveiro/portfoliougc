@@ -426,8 +426,11 @@ section{padding:56px 0}
 .dest-seta:hover{background:var(--rosa)}
 @media (max-width:900px){
  .dest-grid{grid-template-columns:1fr;gap:30px}
- .dest-wrap{--g:14px}
- #destaques .vid{flex:0 0 48vw;max-width:210px}
+ .dest-wrap{--g:14px;margin:0 -4vw}
+ #destaques .dest{padding:6px 0 14px}
+ #destaques .vid{flex:0 0 56vw;max-width:230px;opacity:.4;scale:.88;transition:opacity .45s,scale .45s}
+ #destaques .vid.act{opacity:1;scale:1}
+ .dest-seta{display:none}
  .dest-seta{width:42px;height:42px;font-size:1.4rem;top:46vw}
  .dest-seta.prox{right:10px}
  .filtros{flex-wrap:nowrap;overflow-x:auto;margin:0 -4vw 22px;padding:2px 4vw 8px;scroll-snap-type:x proximity;scroll-padding:0 4vw;scrollbar-width:none}
@@ -445,11 +448,13 @@ section{padding:56px 0}
 #sobre,.sec-marcas,#trabalhos,#depoimentos{background-color:#F4ECE0;background-image:radial-gradient(rgba(59,42,36,.06) 1px,transparent 1px);background-size:22px 22px}
 .serv-dica{display:none}
 @media (max-width:900px){
- .serv-vp{overflow:hidden;margin:0 -4vw;padding:20px 4vw 10px}
+ .serv-vp{overflow:hidden;margin:0 -4vw;padding:24px 0 34px}
  .serv{display:flex!important;grid-template-columns:none;gap:14px;margin:0!important;max-width:none!important;touch-action:pan-y;text-align:left}
  .serv.anim{transition:transform .45s ease}
- .serv .scard{flex:0 0 74vw;max-width:310px;padding:24px 22px;margin:0}
- .scard h3{font-size:1.35rem;margin-bottom:8px}
+ .serv .scard.dest-card{position:relative}
+ .serv .scard{flex:0 0 60vw;max-width:250px;padding:22px 18px;margin:0;opacity:.4;scale:.9;transition:opacity .45s,scale .45s}
+ .serv .scard.act{opacity:1;scale:1}
+ .scard h3{font-size:1.2rem;margin-bottom:8px;hyphens:none}
  .scard p{font-size:.95rem;margin-bottom:14px}
  .scard ul{gap:5px;margin-bottom:20px}
  .scard .btn{padding:11px 18px;font-size:.92rem}
@@ -828,23 +833,9 @@ $('#dest').innerHTML = DESTAQUES.map((d, i) => {
     <div class="num">${d.numero}</div><div class="rot">${d.rotulo}</div>
   </${d.yt ? 'div' : 'a'}>`;
 }).join('');
-const abreDest = el => { const l = [...document.querySelectorAll('.dest-yt')]; lbAbrir(l, l.indexOf(el)); };
-let destArrasto = false;
-$('#dest').addEventListener('click', e => { if (destArrasto) return; const c = e.target.closest('.dest-yt'); if (c) abreDest(c); });
+const abreDest = el => { const l = [...document.querySelectorAll('.dest-yt:not(.clone)')]; lbAbrir(l, l.findIndex(x => x.dataset.id === el.dataset.id)); };
 $('#dest').addEventListener('keydown', e => { const c = e.target.closest('.dest-yt'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abreDest(c); } });
-(() => {
-  const trilho = $('#dest'); let busy = false, sx = null;
-  const passo = () => trilho.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(trilho).columnGap || 22);
-  const prox = () => { if (busy) return; busy = true; trilho.classList.add('anim'); trilho.style.transform = `translateX(${-passo()}px)`;
-    setTimeout(() => { trilho.classList.remove('anim'); trilho.appendChild(trilho.firstElementChild); trilho.style.transform = ''; busy = false; }, 470); };
-  const ant = () => { if (busy) return; busy = true; trilho.classList.remove('anim'); trilho.insertBefore(trilho.lastElementChild, trilho.firstElementChild);
-    trilho.style.transform = `translateX(${-passo()}px)`; void trilho.offsetWidth; trilho.classList.add('anim'); trilho.style.transform = '';
-    setTimeout(() => { trilho.classList.remove('anim'); busy = false; }, 470); };
-  $('#destProx').addEventListener('click', prox); $('#destAnt').addEventListener('click', ant);
-  trilho.addEventListener('pointerdown', e => { sx = e.clientX; });
-  trilho.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null;
-    if (Math.abs(dx) > 40) { destArrasto = true; setTimeout(() => destArrasto = false, 80); (dx < 0 ? prox : ant)(); } });
-})();
+$('#dest').addEventListener('click', e => { const c = e.target.closest('.dest-yt'); if (c) abreDest(c); });
 
 /* Filtros e galeria de vídeos por nicho */
 const cardVideo = ([marca, id]) => `
@@ -1137,27 +1128,46 @@ if (LANG === 'en') aplicaIdioma();
   if (mq.addEventListener) mq.addEventListener('change', ajusta); ajusta();
 })();
 
-/* Celular: serviços em carrossel infinito */
-(function () {
-  var mq = matchMedia('(max-width:900px)'), tr = document.getElementById('serv'), busy = false, sx = null, t = null, arrasto = false, vis = true;
-  var passo = function () { return tr.firstElementChild.getBoundingClientRect().width + (parseFloat(getComputedStyle(tr).columnGap) || 14); };
-  function prox() { if (busy || !mq.matches) return; busy = true; tr.classList.add('anim'); tr.style.transform = 'translateX(' + (-passo()) + 'px)';
-    setTimeout(function () { tr.classList.remove('anim'); tr.appendChild(tr.firstElementChild); tr.style.transform = ''; busy = false; }, 470); }
-  function ant() { if (busy || !mq.matches) return; busy = true; tr.classList.remove('anim'); tr.insertBefore(tr.lastElementChild, tr.firstElementChild);
-    tr.style.transform = 'translateX(' + (-passo()) + 'px)'; void tr.offsetWidth; tr.classList.add('anim'); tr.style.transform = '';
+/* Carrossel infinito: no celular o item do meio fica em destaque e os vizinhos ficam esmaecidos */
+function carrossel(tr, o) {
+  var mq = matchMedia('(max-width:900px)'), busy = false, sx = null, t = null, arr = false, vis = true, clones = [];
+  var gap = function () { return parseFloat(getComputedStyle(tr).columnGap) || 14; };
+  var passo = function () { return tr.firstElementChild.offsetWidth + gap(); };
+  var base = function () { return mq.matches ? (tr.parentNode.clientWidth - tr.firstElementChild.offsetWidth) / 2 - passo() : 0; };
+  var pos = function () { tr.style.transform = 'translateX(' + base() + 'px)'; };
+  function marca() { [].forEach.call(tr.children, function (k, i) { k.classList.toggle('act', mq.matches && i === 1); }); }
+  function monta() {
+    clones.forEach(function (c) { c.remove(); }); clones = [];
+    if (mq.matches) [].slice.call(tr.children).forEach(function (k) {
+      var c = k.cloneNode(true); c.classList.add('clone'); c.classList.remove('rv'); c.setAttribute('aria-hidden', 'true'); c.removeAttribute('tabindex');
+      c.querySelectorAll('a,button').forEach(function (x) { x.tabIndex = -1; }); tr.appendChild(c); clones.push(c); });
+    [].forEach.call(tr.children, function (k) { k.classList.remove('rv'); });
+    if (mq.matches) tr.insertBefore(tr.lastElementChild, tr.firstElementChild);
+    tr.classList.remove('anim'); pos(); marca();
+  }
+  function prox() { if (busy) return; busy = true; var k = tr.children;
+    if (mq.matches) { k[1].classList.remove('act'); k[2].classList.add('act'); }
+    tr.classList.add('anim'); tr.style.transform = 'translateX(' + (base() - passo()) + 'px)';
+    setTimeout(function () { tr.classList.remove('anim'); tr.appendChild(tr.firstElementChild); pos(); busy = false; }, 470); }
+  function ant() { if (busy) return; busy = true; tr.classList.remove('anim'); tr.insertBefore(tr.lastElementChild, tr.firstElementChild);
+    var k = tr.children; if (mq.matches) { k[2].classList.remove('act'); k[1].classList.add('act'); }
+    tr.style.transform = 'translateX(' + (base() - passo()) + 'px)'; void tr.offsetWidth; tr.classList.add('anim'); pos();
     setTimeout(function () { tr.classList.remove('anim'); busy = false; }, 470); }
-  function auto() { clearInterval(t); if (mq.matches && !reduz) t = setInterval(function () { if (vis) prox(); }, 4500); }
+  function auto() { clearInterval(t); if (o.auto && mq.matches && !reduz) t = setInterval(function () { if (vis) prox(); }, 4500); }
   tr.addEventListener('pointerdown', function (e) { sx = e.clientX; clearInterval(t); });
   tr.addEventListener('pointerup', function (e) { if (sx === null) return; var dx = e.clientX - sx; sx = null;
-    if (Math.abs(dx) > 40) { arrasto = true; setTimeout(function () { arrasto = false; }, 80); (dx < 0 ? prox : ant)(); } auto(); });
+    if (Math.abs(dx) > 40) { arr = true; setTimeout(function () { arr = false; }, 80); (dx < 0 ? prox : ant)(); } auto(); });
   tr.addEventListener('pointercancel', function () { sx = null; auto(); });
-  tr.addEventListener('click', function (e) { if (arrasto) { e.preventDefault(); e.stopPropagation(); } }, true);
-  document.getElementById('svProx').addEventListener('click', function () { prox(); auto(); });
-  document.getElementById('svAnt').addEventListener('click', function () { ant(); auto(); });
+  tr.addEventListener('click', function (e) { if (arr) { e.preventDefault(); e.stopPropagation(); } }, true);
+  document.getElementById(o.prox).addEventListener('click', function () { prox(); auto(); });
+  document.getElementById(o.ant).addEventListener('click', function () { ant(); auto(); });
   new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(tr);
-  if (mq.addEventListener) mq.addEventListener('change', function () { tr.style.transform = ''; tr.classList.remove('anim'); auto(); });
-  auto();
-})();
+  if (mq.addEventListener) mq.addEventListener('change', function () { monta(); auto(); });
+  addEventListener('resize', function () { if (!busy) pos(); });
+  monta(); auto();
+}
+carrossel(document.getElementById('dest'), { prox: 'destProx', ant: 'destAnt', auto: false });
+carrossel(document.getElementById('serv'), { prox: 'svProx', ant: 'svAnt', auto: true });
 </script>
 </body>
 </html>
