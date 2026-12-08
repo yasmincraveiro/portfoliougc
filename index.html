@@ -212,11 +212,14 @@
   .result .card{padding:26px}
   .result b{display:block;font-family:var(--serif);font-weight:400;font-size:1.5rem;color:var(--terra);line-height:1.15;margin-bottom:8px}
   .result p{font-size:.9rem;color:var(--suave)}
-  .depo-wrap{position:relative;--n:3}
-  .depo-vp{overflow:hidden;padding:46px 4px 12px;margin:0 -4px}
+  .depo-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+  .depo-cab h2{margin-bottom:0}
+  .depo-lead{max-width:360px;color:var(--suave);font-size:.95rem;margin-bottom:6px}
+  .depo-wrap{position:relative;--n:3;margin-top:4px}
+  .depo-vp{overflow:hidden;padding:54px 4px 8px;margin:0 -4px}
   .depo{display:flex;gap:20px;will-change:transform;touch-action:pan-y}
   .depo.anim{transition:transform .45s cubic-bezier(.4,0,.2,1)}
-  .depo .card{flex:0 0 calc((100% - (var(--n) - 1) * 20px) / var(--n));padding:52px 32px 16px;position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;border:1px solid rgba(200,175,150,.55);box-shadow:0 10px 30px rgba(59,42,36,.07)}
+  .depo .card{flex:0 0 calc((100% - (var(--n) - 1) * 20px) / var(--n));padding:50px 30px 14px;position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;border:1px solid rgba(200,175,150,.55);box-shadow:0 10px 30px rgba(59,42,36,.07)}
   .depo-seta{position:absolute;top:56%;transform:translateY(-50%);z-index:3;width:50px;height:50px;border-radius:50%;border:1px solid var(--borda);background:#FFFDF9;color:var(--vinho);font-size:1.7rem;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(59,42,36,.14);display:grid;place-items:center;padding-bottom:4px}
   .depo-seta:hover{background:var(--rosa);border-color:var(--rosa);color:var(--choc)}
   .depo-seta.ant{left:-22px}.depo-seta.prox{right:-22px}
@@ -226,7 +229,7 @@
   .depo cite{font-style:normal;font-family:var(--serif);font-size:1.15rem;color:var(--choc);display:block;margin-bottom:4px}
   .estr{color:var(--vinho);letter-spacing:.12em;font-size:.9rem;margin-bottom:4px}
   .depo .fonte{font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--suave);margin-bottom:8px}
-  .depo blockquote{font-size:.84rem;line-height:1.5;margin-bottom:12px;flex:1}
+  .depo blockquote{font-size:.8rem;line-height:1.45;margin-bottom:10px;flex:1}
   .depo .rodape{width:100%;border-top:1px solid rgba(200,175,150,.6);padding-top:10px}
   .ver-print{font-family:var(--sans);font-weight:500;font-size:.75rem;color:var(--terra);background:none;border:1px solid var(--borda);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap}
   .ver-print:hover{background:var(--rosa);border-color:var(--rosa);color:var(--choc)}
@@ -368,7 +371,7 @@
   <!-- 2. SOBRE MIM -->
   <section id="sobre">
     <div class="wrap">
-      <span class="chip">carimbo 01</span>
+      <span class="chip">Sobre</span>
       <h2>Sobre <em>mim</em></h2>
       <div class="sobre-grid">
         <div class="foto card rv">
@@ -402,7 +405,7 @@
   <!-- 3. CONTEÚDOS DE DESTAQUE -->
   <section id="destaques">
     <div class="wrap">
-      <span class="chip">carimbo 02</span>
+      <span class="chip">Destaques</span>
       <h2>Conteúdos de <em>destaque</em></h2>
       <p class="lead">Os três vídeos que eu mostro primeiro para qualquer marca.</p>
       <div class="dest" id="dest"></div>
@@ -412,7 +415,7 @@
   <!-- 4. TRABALHOS POR NICHO -->
   <section id="trabalhos">
     <div class="wrap">
-      <span class="chip">carimbo 03</span>
+      <span class="chip">Nichos</span>
       <h2>Trabalhos por <em>nicho</em></h2>
       <p class="lead">Escolha o nicho da sua marca e assista aos vídeos aqui mesmo, é só clicar.</p>
       <div class="filtros" id="filtros" role="group" aria-label="Filtrar trabalhos por nicho"></div>
@@ -424,7 +427,7 @@
   <!-- 5. O QUE PODEMOS CRIAR JUNTOS -->
   <section id="servicos">
     <div class="wrap center">
-      <span class="chip">carimbo 04</span>
+      <span class="chip">Serviços</span>
       <h2>O que podemos <em>criar</em> juntos?</h2>
       <div class="serv" id="serv"></div>
     </div>
@@ -433,11 +436,13 @@
   <!-- 6. NÚMEROS E DEPOIMENTOS -->
   <section id="depoimentos">
     <div class="wrap">
-      <span class="chip">carimbo 05</span>
-      <h2>O que dizem sobre o <em>trabalho</em></h2>
-      <p class="sub">resultados de campanha</p>
-      <div class="result" id="result"></div>
-      <p class="sub">o que as marcas dizem</p>
+      <div class="depo-cab">
+        <div>
+          <span class="chip">Depoimentos</span>
+          <h2>O que dizem sobre o <em>trabalho</em></h2>
+        </div>
+        <p class="depo-lead">Palavras de marcas que receberam vídeos feitos para chamar atenção e vender.</p>
+      </div>
       <div class="depo-wrap rv">
         <button type="button" class="depo-seta ant" id="depoAnt" aria-label="Depoimento anterior">‹</button>
         <div class="depo-vp"><div class="depo" id="depo"></div></div>
@@ -610,12 +615,6 @@ const SERVICOS = [
     texto: "Sua marca no meu perfil, falando com quem já confia em mim.", itens: ["Reels", "Stories", "TikTok"] }
 ];
 
-/* Resultados de campanha */
-const RESULTADOS = [
-  { titulo: "Weasy: contrato renovado", texto: "Pacote mensal de vídeos por 4 meses seguidos e parceria renovada por mais 3." },
-  { titulo: "HostGator: parceria trimestral", texto: "Campanha de outubro a dezembro e entrada no hub de influenciadores da marca." },
-  { titulo: "RESULTADO 03", texto: "Escreva aqui o resultado de outra campanha (views, vendas, renovação)." }
-];
 
 /* Depoimentos */
 const DEPOIMENTOS = [
@@ -755,7 +754,6 @@ $('#serv').innerHTML = SERVICOS.map(s => `
 /* Métricas com contador */
 $('#metricas').innerHTML = METRICAS.map((m, i) =>
   `<div class="card rv"><strong data-i="${i}">${m.pre}${fmt(reduz ? m.valor : 0, m.dec)}${m.suf}</strong><span>${m.rotulo}</span></div>`).join('');
-$('#result').innerHTML = RESULTADOS.map(r => `<div class="card rv"><b>${r.titulo}</b><p>${r.texto}</p></div>`).join('');
 $('#depo').innerHTML = DEPOIMENTOS.map((d, i) => `
   <figure class="card">
     <span class="logo-d${d.cheio ? ' cheio' : ''}">${d.logo ? `<img src="logos/${d.logo}.webp" alt="${d.marca}">` : d.marca.charAt(0)}</span>
