@@ -211,8 +211,13 @@
   .result .card{padding:26px}
   .result b{display:block;font-family:var(--serif);font-weight:400;font-size:1.5rem;color:var(--terra);line-height:1.15;margin-bottom:8px}
   .result p{font-size:.9rem;color:var(--suave)}
-  .depo{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-  .depo .card{padding:26px}
+  .depo{display:block;column-count:2;column-gap:20px}
+  .depo .card{padding:26px;break-inside:avoid;margin-bottom:20px}
+  .estr{color:var(--terra);letter-spacing:.12em;font-size:1.05rem;margin-bottom:8px}
+  .depo figcaption{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+  .ver-print{font-family:var(--sans);font-weight:500;font-size:.8rem;color:var(--terra);background:none;border:1px solid var(--borda);border-radius:999px;padding:6px 14px;cursor:pointer;white-space:nowrap}
+  .ver-print:hover{background:var(--rosa);border-color:var(--rosa);color:var(--choc)}
+  .lb-img{max-width:92vw;max-height:88vh;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.5);background:#fff}
   .depo blockquote{font-size:.98rem;margin-bottom:14px}
   .depo cite{font-style:normal;font-weight:700;font-size:.88rem}
   .depo cite small{display:block;font-weight:500;color:var(--suave)}
@@ -277,7 +282,8 @@
     .final-grid{gap:40px}
     .serv{margin-top:48px;gap:34px}
     .foto{max-width:360px;margin:20px auto 0}
-    .dest,.serv,.result,.depo{grid-template-columns:1fr}
+    .dest,.serv,.result{grid-template-columns:1fr}
+    .depo{column-count:1}
     .serv{max-width:460px;margin-left:auto;margin-right:auto}
     .dest{max-width:380px;margin:0 auto}
     .lb-info{display:none}.lb{padding:12px}.lb-tela{height:84vh}.lb-s{display:none}.lb-x{right:14px;top:14px;width:46px;height:46px}.vc{width:150px}.nb-setas{display:none}.nb-top h3{font-size:1.45rem}
@@ -424,6 +430,7 @@
       <div class="result" id="result"></div>
       <p class="sub">o que as marcas dizem</p>
       <div class="depo" id="depo"></div>
+      <div class="lb" id="lbp" role="dialog" aria-modal="true" aria-label="Print do depoimento" hidden></div>
     </div>
   </section>
 
@@ -596,10 +603,14 @@ const RESULTADOS = [
 
 /* Depoimentos */
 const DEPOIMENTOS = [
-  { texto: "Cole aqui o depoimento real deste cliente.", nome: "Cliente 01", empresa: "Empresa 01" },
-  { texto: "Cole aqui o depoimento real deste cliente.", nome: "Cliente 02", empresa: "Empresa 02" },
-  { texto: "Cole aqui o depoimento real deste cliente.", nome: "Cliente 03", empresa: "Empresa 03" },
-  { texto: "Cole aqui o depoimento real deste cliente.", nome: "Cliente 04", empresa: "Empresa 04" }
+  { texto: "Recebemos vários roteiros feitos por IA e quase nenhum deles foi editado. O seu cuidado, roteiro e gravação ficaram muito bons!", marca: "Marca parceira", fonte: "Mensagem no WhatsApp", print: "12" },
+  { texto: "Uma das melhores que já trabalhei até agora. A qualidade do vídeo é absurda: roteiro, áudio, cenário, fluidez. A Yasmin é realmente muito boa no que faz!", marca: "Marca parceira", fonte: "Avaliação na plataforma", estrelas: 5, print: "13" },
+  { texto: "Em todas as campanhas você tem se destacado demais. Sempre com excelentes entregas. Quando a marca pede indicação, eu sempre te indico.", marca: "Marca parceira", fonte: "Mensagem no WhatsApp", print: "07" },
+  { texto: "Seguiu o briefing e o roteiro como foi combinado, entregou rápido e sempre realizou as alterações de forma solícita.", marca: "Rafael", fonte: "Avaliação verificada", estrelas: 5, print: "09" },
+  { texto: "Parabéns pelo trabalho, ficou excelente. Muito profissional e ótima edição.", marca: "Marca parceira", fonte: "Mensagem no WhatsApp", print: "02" },
+  { texto: "Que vídeos lindos! Você se preocupou em mostrar os detalhes bem de pertinho. Obrigada por essa parceria!", marca: "Marca parceira", fonte: "Mensagem no WhatsApp", print: "03" },
+  { texto: "Rodrigo mandou te parabenizar e dizer que você é muito boa. Ficou maravilhoso, sério.", marca: "Boapapa", fonte: "Mensagem no WhatsApp", print: "04" },
+  { texto: "Elogiaram seu trabalho. Na Nutrino, seu vídeo foi destaque.", marca: "Nutrino", fonte: "Mensagem no WhatsApp", print: "06" }
 ];
 
 /* E-mail que recebe as mensagens do formulário e os pedidos de portfólio */
@@ -724,8 +735,23 @@ $('#serv').innerHTML = SERVICOS.map(s => `
 $('#metricas').innerHTML = METRICAS.map((m, i) =>
   `<div class="card rv"><strong data-i="${i}">${m.pre}${fmt(reduz ? m.valor : 0, m.dec)}${m.suf}</strong><span>${m.rotulo}</span></div>`).join('');
 $('#result').innerHTML = RESULTADOS.map(r => `<div class="card rv"><b>${r.titulo}</b><p>${r.texto}</p></div>`).join('');
-$('#depo').innerHTML = DEPOIMENTOS.map(d =>
-  `<figure class="card rv"><blockquote>"${d.texto}"</blockquote><figcaption><cite>${d.nome}<small>${d.empresa}</small></cite></figcaption></figure>`).join('');
+$('#depo').innerHTML = DEPOIMENTOS.map((d, i) => `
+  <figure class="card rv">
+    ${d.estrelas ? `<div class="estr" aria-label="${d.estrelas} de 5 estrelas">${'★'.repeat(d.estrelas)}</div>` : ''}
+    <blockquote>${d.texto}</blockquote>
+    <figcaption><cite>${d.marca}<small>${d.fonte}</small></cite>
+      <button type="button" class="ver-print" data-i="${i}">Ver print</button></figcaption>
+  </figure>`).join('');
+const lbp = $('#lbp');
+$('#depo').addEventListener('click', e => {
+  const b = e.target.closest('.ver-print'); if (!b) return;
+  const d = DEPOIMENTOS[b.dataset.i];
+  lbp.innerHTML = `<button class="lb-x" type="button" aria-label="Fechar">×</button><img class="lb-img" src="depoimentos/print-${d.print}.webp" alt="Print do depoimento de ${d.marca}">`;
+  lbp.hidden = false; lbp.classList.add('on'); document.body.style.overflow = 'hidden';
+});
+const lbpFechar = () => { lbp.classList.remove('on'); lbp.hidden = true; lbp.innerHTML = ''; document.body.style.overflow = ''; };
+lbp.addEventListener('click', lbpFechar);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && lbp.classList.contains('on')) lbpFechar(); });
 
 function conta(el) {
   const m = METRICAS[el.dataset.i], t0 = performance.now(), dur = 1600;
