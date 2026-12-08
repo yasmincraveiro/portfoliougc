@@ -312,7 +312,38 @@
     .selo{width:88px;height:88px;right:-6px}
   }
 </style>
-</head>
+<style id="capa">
+.hero{position:relative;padding:0;overflow:hidden}
+.hero-grid{display:block;position:relative;padding-top:112px;padding-bottom:56px}
+.hero-grid>div:first-child{max-width:600px;position:relative;z-index:3}
+.hero .foto{position:absolute;z-index:1;top:0;right:calc(50% - 50vw);bottom:0;width:min(56vw,760px);max-width:none;margin:0;padding:0;transform:none;background:none;border:0;box-shadow:none;border-radius:0}
+.hero .foto-img{position:absolute;left:0;right:0;top:44px;bottom:0;width:100%;height:calc(100% - 44px);aspect-ratio:auto;border-radius:0;object-fit:cover;object-position:62% 0% !important;
+ -webkit-mask-image:linear-gradient(to right,transparent 0,transparent 10%,rgba(0,0,0,.5) 24%,#000 40%),linear-gradient(to bottom,transparent 0,#000 3%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,transparent 10%,rgba(0,0,0,.5) 24%,#000 40%),linear-gradient(to bottom,transparent 0,#000 3%,#000 86%,transparent 100%);mask-composite:intersect}
+.hero .leg{display:none}
+.hero .selo,.hero .flutua{z-index:4}
+.hero h1{max-width:560px}
+.hero p.desc{color:var(--choc)}
+.hero .btn{white-space:nowrap}
+@media (min-width:901px){
+ .hero-grid{display:flex;align-items:center;min-height:790px;padding-top:96px;padding-bottom:40px}
+ .hero .selo{top:96px;right:110px;left:auto}
+ .hero .f1{right:40px;bottom:200px;left:auto;top:auto}
+ .hero .f2{left:6px;bottom:110px;right:auto;top:auto}
+}
+@media (max-width:900px){
+ .hero .selo,.hero .flutua{display:none}
+ .hero-grid{padding-top:100px;padding-bottom:40px;min-height:660px}
+ .hero .foto{width:124%;right:auto;left:0}
+ .hero .foto-img{object-position:50% 0% !important;top:58px;height:calc(100% - 58px);
+ -webkit-mask-image:linear-gradient(to right,transparent 0,transparent 28%,rgba(0,0,0,.55) 38%,#000 48%),linear-gradient(to bottom,transparent 0,#000 3%,#000 78%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,transparent 28%,rgba(0,0,0,.55) 38%,#000 48%),linear-gradient(to bottom,transparent 0,#000 3%,#000 78%,transparent 100%)}
+ .hero-grid>div:first-child{max-width:52%}
+ .hero h1{font-size:2.2rem}
+ .hero p.desc{font-size:.92rem;margin:20px 0 12px}
+ .nums{font-size:.82rem}
+ .selo-top{font-size:.76rem}
+ .hero .btn{padding-left:22px;padding-right:22px;font-size:.95rem}
+}
+</style></head>
 <body>
 
 <header>
@@ -349,7 +380,7 @@
         <!-- FOTO DA CAPA: troque esta div por <img src="foto-capa.jpg" alt="Yasmin Craveiro"> -->
         <img class="foto-img" src="foto-capa.webp" alt="Yasmin Craveiro, UGC Creator, sorrindo de blazer off-white" width="1000" height="1333" fetchpriority="high" style="object-position:50% 18%">
         <p class="leg">prazer, sou a Yas</p>
-        <div class="flutua f1"><span class="check" aria-hidden="true">✓</span><span><b>Contrato renovado</b><small>Pacote mensal · Weasy</small></span></div>
+        <div class="flutua f1"><span class="check" aria-hidden="true">✓</span><span><b>Contrato recorrente</b><small>com marcas</small></span></div>
         <div class="flutua f2"><span class="check" aria-hidden="true">✓</span><span><b>+494 mil views</b><small>Reels de campanha</small></span></div>
       </div>
     </div>
