@@ -343,12 +343,51 @@
  .selo-top{font-size:.76rem}
  .hero .btn{padding-left:22px;padding-right:22px;font-size:.95rem}
 }
-</style></head>
+</style><style id="sobre-novo">
+.sobre-grid{display:block}
+.sobre-grid::after{content:"";display:block;clear:both}
+.sobre-grid .foto{float:left;width:36%;max-width:none;margin:4px 40px 14px 0;padding:0;background:none;border:0;box-shadow:none;transform:none;border-radius:0}
+.sobre-grid .foto .foto-img{border-radius:22px;aspect-ratio:4/5;width:100%}
+.sobre-grid .sobre-txt{background:none;border:0;box-shadow:none;padding:0}
+.sobre-txt p{font-size:1.12rem;line-height:1.7;color:var(--suave);margin-bottom:18px}
+.sobre-txt strong{color:var(--choc);font-weight:600}
+.sobre-acoes{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
+.pilula{display:inline-block;padding:13px 24px;border-radius:999px;background:rgba(59,42,36,.07);border:1px solid rgba(59,42,36,.1);font-weight:500;font-size:1rem;color:var(--choc)}
+.pilula-rosa{background:rgba(255,79,139,.14);border-color:rgba(255,79,139,.35);color:var(--vinho)}
+.sobre-acoes .btn{display:inline-flex;align-items:center;gap:10px}
+@media (max-width:900px){
+ .sobre-grid .foto{width:41%;margin:2px 18px 10px 0}
+ .sobre-grid .foto .foto-img{border-radius:18px}
+ .sobre-txt p{font-size:1.02rem;line-height:1.65}
+ .pilula{padding:10px 14px;font-size:.84rem}
+ .sobre-acoes{gap:10px}
+ .sobre-acoes .btn{margin-top:4px}
+ .faixa-nums .metricas{grid-template-columns:repeat(4,1fr);row-gap:0}
+ .faixa-nums .metricas .card{padding:6px 4px;text-align:center;border-left:1px solid var(--borda)}
+ .faixa-nums .metricas .card:nth-child(n+2){border-left:1px solid var(--borda);padding-left:4px}
+ .faixa-nums .metricas strong{font-size:1.55rem}
+ .faixa-nums .metricas span{font-size:.55rem;letter-spacing:.05em;margin-top:6px}
+}
+</style><style id="abas-css">
+.trab,.abas{display:none}
+@media (max-width:900px){
+ .burger,.links{display:none!important}
+ .nav{display:flex;justify-content:space-between;align-items:center}
+ .trab{display:inline-block;background:var(--choc);color:#fff;text-decoration:none;font-weight:500;font-size:.92rem;padding:12px 18px;border-radius:999px;white-space:nowrap}
+ .abas{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(246,241,234,.96);backdrop-filter:blur(10px);border-top:1px solid var(--borda);padding:8px 4px calc(10px + env(safe-area-inset-bottom));justify-content:space-around}
+ .abas a{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--suave);font-size:.74rem;font-weight:500}
+ .abas svg{width:26px;height:26px}
+ .abas a.on{color:var(--terra)}
+ body{padding-bottom:78px}
+}
+</style>
+</head>
 <body>
 
 <header>
   <div class="wrap nav">
     <a href="#topo" class="logo">Yasmin <em>Craveiro</em></a>
+    <a href="#contato" class="trab">Trabalhe comigo</a>
     <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <ul class="links" id="menu">
       <li><a href="#sobre">sobre</a></li>
@@ -359,6 +398,7 @@
     </ul>
   </div>
 </header>
+<nav class="abas" aria-label="Menu"><a href="#topo" data-s="topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Início</span></a><a href="#destaques" data-s="destaques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l13 8-13 8z"/></svg><span>Vídeos</span></a><a href="#servicos" data-s="servicos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span>Serviços</span></a><a href="#sobre" data-s="sobre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Sobre</span></a><a href="#contato" data-s="contato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.7 7.1L3 21l1.9-6.1A8 8 0 1 1 21 12z"/></svg><span>Contato</span></a></nav>
 
 <main id="topo">
 
@@ -402,24 +442,25 @@
   <!-- 2. SOBRE MIM -->
   <section id="sobre">
     <div class="wrap">
-      <span class="chip">Sobre</span>
-      <h2>Sobre <em>mim</em></h2>
+      <span class="chip">Sobre mim</span>
+      <h2>Oi, eu sou <em>Yas Craveiro</em></h2>
       <div class="sobre-grid">
         <div class="foto card rv">
-          <!-- FOTO DO SOBRE: troque esta div por <img src="foto-sobre.jpg" alt="Yasmin Craveiro em casa"> -->
           <img class="foto-img" src="foto-sobre.webp" alt="Yasmin Craveiro sorrindo à mesa de trabalho, com notebook" width="1000" height="1333" loading="lazy" style="object-position:50% 25%">
-          <p class="leg">eu, minha casa e meu cenário</p>
         </div>
-        <div class="card sobre-txt rv">
-          <p class="frase">Oie, eu sou a <em>Yas</em></p>
-          <p>Tenho 38 anos, sou UGC Creator no Rio de Janeiro, mãe e casada, e é dessa rotina real que saem os meus vídeos. Em pouco mais de um ano, entreguei mais de 80 vídeos para mais de 55 marcas, do UGC tradicional ao Canvas, para o Brasil e para fora. Antes de gravar, eu estudo o produto, o público e o briefing, e penso cada cena do gancho ao CTA para fazer o cliente parar, assistir e comprar.</p>
-          <p>São 68 campanhas pagas, mais de 1,3M de views somadas e marcas que voltam: a Weasy renovou meu pacote mensal depois de 4 meses seguidos, e entrei no hub de influenciadores da HostGator. Já criei para marcas como Mercado Pago, L'Oréal, Grupo Boticário e Maybelline.</p>
+        <div class="sobre-txt rv">
+          <p>Tenho <strong>38 anos</strong>, sou <strong>UGC Creator</strong> no <strong>Rio de Janeiro</strong>, mãe e casada, e é dessa rotina real que saem os meus vídeos. Em pouco mais de um ano, entreguei <strong>mais de 80 vídeos</strong> para <strong>mais de 55 marcas</strong>, do UGC tradicional ao Canvas, para o Brasil e para fora. Antes de gravar, eu estudo o produto, o público e o briefing, e penso <strong>cada cena do gancho ao CTA</strong> para fazer o cliente parar, assistir e comprar.</p>
+          <p>São <strong>68 campanhas pagas</strong>, mais de <strong>1,3M de views</strong> somadas e marcas que voltam: a <strong>Weasy renovou meu pacote mensal</strong> depois de 4 meses seguidos, e entrei no <strong>hub de influenciadores da HostGator</strong>. Já criei para marcas como Mercado Pago, L'Oréal, Grupo Boticário e Maybelline.</p>
           <ul class="promessas">
             <li>Roteiro aprovado antes de gravar</li>
             <li>Até 2 rodadas de ajuste inclusas</li>
             <li>Entrega em 7 a 10 dias</li>
           </ul>
-          <p class="assina">até já, Yas</p>
+          <div class="sobre-acoes">
+            <span class="pilula pilula-rosa">+55 marcas parceiras</span>
+            <span class="pilula">Rio de Janeiro · Brasil</span>
+            <a class="btn btn-p" href="https://wa.me/5521985314393?text=Oi%2C%20Yas!%20Vim%20pelo%20seu%20portf%C3%B3lio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 20.5l1.6-5.3A8.4 8.4 0 1 1 21 11.5z"/></svg>Fale comigo</a>
+          </div>
         </div>
       </div>
     </div>
@@ -862,6 +903,13 @@ $('#formContato').addEventListener('submit', e => {
 
 /* Ano automático */
 $('#ano').textContent = new Date().getFullYear();
+</script>
+<script>
+(function(){var a=[].slice.call(document.querySelectorAll('.abas a')),ids=['topo','sobre','destaques','servicos','contato'];
+function f(){var y=window.scrollY+window.innerHeight*0.4,cur='topo';ids.forEach(function(i){var e=document.getElementById(i);if(e&&e.getBoundingClientRect().top+window.scrollY<=y)cur=i});
+if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4)cur='contato';
+a.forEach(function(x){x.classList.toggle('on',x.dataset.s===cur)})}
+addEventListener('scroll',f,{passive:true});f()})();
 </script>
 </body>
 </html>
