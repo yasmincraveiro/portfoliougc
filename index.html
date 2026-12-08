@@ -109,6 +109,7 @@
   .logos-in{display:flex;gap:16px;width:max-content;animation:corre 55s linear infinite}
   .logos:hover .logos-in{animation-play-state:paused}
   .logo-c{flex:0 0 auto;width:98px;height:98px;border-radius:50%;background:#FFFDF9;border:1px solid var(--borda);box-shadow:0 6px 18px rgba(59,42,36,.09);display:grid;place-items:center}
+  .logo-c.cheio{overflow:hidden}.logo-c.cheio img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;border-radius:50%}
   .logo-c img{max-width:70px;max-height:40px;width:auto;height:auto;display:block}
   @keyframes corre{to{transform:translateX(-50%)}}
 
@@ -221,6 +222,7 @@
   .depo-seta.ant{left:-22px}.depo-seta.prox{right:-22px}
   .logo-d{position:absolute;top:-52px;left:50%;transform:translateX(-50%);width:104px;height:104px;border-radius:50%;background:#FFFDF9;border:1px solid var(--borda);box-shadow:0 0 0 8px rgba(255,253,249,.55),0 8px 22px rgba(59,42,36,.12);display:grid;place-items:center;font-family:var(--serif);font-size:2.2rem;color:var(--vinho)}
   .logo-d img{max-width:76px;max-height:44px;width:auto;height:auto;display:block}
+  .logo-d.cheio{overflow:hidden;display:block}.logo-d.cheio img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;border-radius:50%}
   .depo cite{font-style:normal;font-family:var(--serif);font-size:1.3rem;color:var(--choc);display:block;margin-bottom:6px}
   .estr{color:var(--vinho);letter-spacing:.12em;font-size:1rem;margin-bottom:6px}
   .depo .fonte{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--suave);margin-bottom:12px}
@@ -503,6 +505,9 @@ const METRICAS = [
 
 /* Logos das marcas (carrossel). [nome, arquivo] */
 const LOGOS = [
+  ["Weasy","logos/weasy.webp",1],
+  ["Thulu","logos/thulu.webp",1],
+  ["Renuv Spa Hair","logos/renuv-spa-hair.webp",1],
   ["HostGator","logos/hostgator.webp"],
   ["L'Oréal","logos/l-oreal.webp"],
   ["Garnier","logos/garnier.webp"],
@@ -511,7 +516,6 @@ const LOGOS = [
   ["Pantene","logos/pantene.webp"],
   ["Open English Junior","logos/open-english-junior.webp"],
   ["Boapapa","logos/boapapa.webp"],
-  ["Weasy","logos/weasy.webp"],
   ["Samba Skincare","logos/samba-skincare.webp"],
   ["Collum","logos/collum.webp"],
   ["Hoomy","logos/hoomy.webp"],
@@ -617,12 +621,12 @@ const RESULTADOS = [
 const DEPOIMENTOS = [
   { texto: "Recebemos vários roteiros feitos por IA e quase nenhum deles foi editado. O seu cuidado, roteiro e gravação ficaram muito bons!", marca: "Menocare", logo: "menocare", fonte: "Mensagem no WhatsApp", print: "12" },
   { texto: "Adoramos o resultado! A criadora entendeu muito bem a proposta da marca e apresentou o produto de forma natural, elegante e envolvente. O conteúdo ficou muito bem produzido e alinhado ao briefing. Foi uma ótima experiência trabalhar com ela!", marca: "Vivaeh!", logo: "vivaeh", fonte: "Avaliação na plataforma", estrelas: 5, print: "14" },
-  { texto: "Passando para dizer que nós amamos os vídeos! Todos estão aprovados. Muito obrigada pelos vídeos extras, foi um carinho que fez toda a diferença. Mais uma vez, parabéns! Os conteúdos ficaram incríveis.", marca: "Weasy", fonte: "Mensagem no WhatsApp, com pedido de renovação", print: "10" },
+  { texto: "Passando para dizer que nós amamos os vídeos! Todos estão aprovados. Muito obrigada pelos vídeos extras, foi um carinho que fez toda a diferença. Mais uma vez, parabéns! Os conteúdos ficaram incríveis.", marca: "Weasy", logo: "weasy", cheio: true, fonte: "Mensagem no WhatsApp, com pedido de renovação", print: "10" },
   { texto: "Uma das melhores que já trabalhei até agora. A qualidade do vídeo é absurda: roteiro, áudio, cenário, fluidez. A Yasmin é realmente muito boa no que faz!", marca: "Menocare", logo: "menocare", fonte: "Avaliação na plataforma", estrelas: 5, print: "13" },
   { texto: "Em todas as campanhas você tem se destacado demais. Sempre com excelentes entregas. Quando a marca pede indicação, eu sempre te indico.", marca: "Marca parceira", fonte: "Mensagem no WhatsApp", print: "07" },
   { texto: "Seguiu o briefing e o roteiro como foi combinado, entregou rápido e sempre realizou as alterações de forma solícita.", marca: "Crazy Candy Circus", logo: "crazy-candy-circus", fonte: "Rafael, avaliação verificada", estrelas: 5, print: "09" },
-  { texto: "Amamos o trabalho dela. Entregou mais que o esperado, muito atenciosa, entregou demais.", marca: "Renuv Spa Hair", fonte: "Avaliação na plataforma", estrelas: 5, print: "01" },
-  { texto: "Que vídeos lindos! Você se preocupou em mostrar os detalhes bem de pertinho. Obrigada por essa parceria!", marca: "Thulu", fonte: "Mensagem no WhatsApp", print: "03" },
+  { texto: "Amamos o trabalho dela. Entregou mais que o esperado, muito atenciosa, entregou demais.", marca: "Renuv Spa Hair", logo: "renuv-spa-hair", cheio: true, fonte: "Avaliação na plataforma", estrelas: 5, print: "01" },
+  { texto: "Que vídeos lindos! Você se preocupou em mostrar os detalhes bem de pertinho. Obrigada por essa parceria!", marca: "Thulu", logo: "thulu", cheio: true, fonte: "Mensagem no WhatsApp", print: "03" },
   { texto: "Elogiaram seu trabalho. Na Nutrino, seu vídeo foi destaque.", marca: "Nutrino", logo: "nutrino", fonte: "Mensagem no WhatsApp", print: "06" },
   { texto: "Rodrigo mandou te parabenizar e dizer que você é muito boa. Ficou maravilhoso, sério.", marca: "Vídeo para curso online", fonte: "Mensagem no WhatsApp", print: "04" },
   { texto: "Parabéns pelo trabalho, ficou excelente. Muito profissional e ótima edição.", marca: "Marca parceira", fonte: "Mensagem no WhatsApp", print: "02" },
@@ -648,7 +652,7 @@ const tk = FAIXA.map(t => `<span>${t}</span><i>◆</i>`).join('');
 $('#ticker').innerHTML = tk + tk + tk + tk;
 
 /* Carrossel de logos (duplicado para o loop) */
-const lg = LOGOS.map(([n, f]) => `<div class="logo-c"><img src="${f}" alt="${n}"></div>`).join('');
+const lg = LOGOS.map(([n, f, c]) => `<div class="logo-c${c ? ' cheio' : ''}"><img src="${f}" alt="${n}"></div>`).join('');
 $('#logos').innerHTML = lg + lg;
 
 /* Destaques */
@@ -754,7 +758,7 @@ $('#metricas').innerHTML = METRICAS.map((m, i) =>
 $('#result').innerHTML = RESULTADOS.map(r => `<div class="card rv"><b>${r.titulo}</b><p>${r.texto}</p></div>`).join('');
 $('#depo').innerHTML = DEPOIMENTOS.map((d, i) => `
   <figure class="card">
-    <span class="logo-d">${d.logo ? `<img src="logos/${d.logo}.webp" alt="${d.marca}">` : d.marca.charAt(0)}</span>
+    <span class="logo-d${d.cheio ? ' cheio' : ''}">${d.logo ? `<img src="logos/${d.logo}.webp" alt="${d.marca}">` : d.marca.charAt(0)}</span>
     <cite>${d.marca}</cite>
     ${d.estrelas ? `<div class="estr" aria-label="${d.estrelas} de 5 estrelas">${'★'.repeat(d.estrelas)}</div>` : ''}
     <div class="fonte">${d.fonte}</div>
