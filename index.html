@@ -82,6 +82,7 @@
   /* FOTO DA CAPA: troque o .ph por <img src="sua-foto.jpg" alt="Yasmin Craveiro gravando um vídeo"> */
   .ph{border-radius:14px;background:linear-gradient(160deg,var(--areia),#C9A98F);display:flex;align-items:flex-end;padding:12px;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(59,42,36,.7)}
   .ph.r45{aspect-ratio:4/5}
+  .foto-img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block}
   .ph.r916{aspect-ratio:9/16}
   .foto .leg{font-family:var(--mao);font-size:1.4rem;text-align:center;margin-top:6px;color:var(--vinho)}
   .selo{position:absolute;top:-22px;right:-18px;width:104px;height:104px;border-radius:50%;background:var(--rosa);color:var(--choc);display:grid;place-items:center;text-align:center;font-weight:700;font-size:.82rem;line-height:1.15;transform:rotate(12deg);outline:2px dashed var(--choc);outline-offset:-8px;box-shadow:0 8px 20px rgba(59,42,36,.18)}
@@ -330,7 +331,7 @@
       <div class="foto card rv">
         <div class="selo" aria-label="Mais de 68 campanhas"><span><b>+68</b>campanhas</span></div>
         <!-- FOTO DA CAPA: troque esta div por <img src="foto-capa.jpg" alt="Yasmin Craveiro"> -->
-        <div class="ph r45" role="img" aria-label="Foto da Yasmin Craveiro">foto da creator 4:5</div>
+        <img class="foto-img" src="foto-capa.webp" alt="Yasmin Craveiro, UGC Creator, sorrindo de blazer off-white" width="1000" height="1333" fetchpriority="high" style="object-position:50% 18%">
         <p class="leg">prazer, sou a Yas</p>
         <div class="flutua f1"><span class="check" aria-hidden="true">✓</span><span><b>Contrato renovado</b><small>Pacote mensal · Weasy</small></span></div>
         <div class="flutua f2"><span class="check" aria-hidden="true">✓</span><span><b>+494 mil views</b><small>Reels de campanha</small></span></div>
@@ -359,7 +360,7 @@
       <div class="sobre-grid">
         <div class="foto card rv">
           <!-- FOTO DO SOBRE: troque esta div por <img src="foto-sobre.jpg" alt="Yasmin Craveiro em casa"> -->
-          <div class="ph r45" role="img" aria-label="Retrato da Yasmin">retrato 4:5</div>
+          <img class="foto-img" src="foto-sobre.webp" alt="Yasmin Craveiro sorrindo à mesa de trabalho, com notebook" width="1000" height="1333" loading="lazy" style="object-position:50% 25%">
           <p class="leg">eu, minha casa e meu cenário</p>
         </div>
         <div class="card sobre-txt rv">
