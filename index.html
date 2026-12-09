@@ -505,8 +505,8 @@ section{padding:56px 0}
 .sec-marcas{padding-top:14px}
 </style>
 <style id="nb-prox">
-.nb-prox{display:none}
-@media (max-width:900px){
+.nb-prox{display:none!important}
+@media (max-width:0px){
  .nb-prox{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:18px 0 0;width:100%;text-align:left;padding:14px 18px;border:1.5px dashed var(--borda);border-radius:18px;background:var(--papel);color:var(--choc);font:inherit;cursor:pointer}
  .nb-prox small{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--suave)}
  .nb-prox b{font-family:'DM Serif Display',serif;font-weight:400;font-size:1.15rem;color:var(--vinho)}
@@ -1166,30 +1166,32 @@ document.querySelectorAll('.lang button').forEach(function (b) {
 });
 if (LANG === 'en') aplicaIdioma();
 
-/* Celular: uma categoria por vez, escolhida no carrossel de categorias */
+/* Celular: todas as categorias aparecem, uma embaixo da outra; os botões do topo levam até cada uma */
 (function () {
-  var mq = matchMedia('(max-width:900px)'), fil = document.getElementById('filtros');
-  function ajusta() {
-    if (!mq.matches) return;
-    var at = fil.querySelector('button[aria-pressed="true"]');
-    if (!at || at.dataset.n === 'todos') { var p = fil.querySelector('button[data-n]:not([data-n="todos"])'); if (p) p.click(); }
+  var mq = matchMedia('(max-width:900px)'), fil = document.getElementById('filtros'), gal = document.getElementById('galeria');
+  var todos = fil.querySelector('button[data-n="todos"]');
+  function ajusta() { if (mq.matches && todos && todos.getAttribute('aria-pressed') !== 'true') todos.click(); }
+  fil.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || !mq.matches || b.dataset.n === 'todos') return;
+    e.stopImmediatePropagation();
+    var nb = gal.querySelector('.nb[data-n="' + b.dataset.n + '"]'); if (!nb) return;
+    marca(b);
+    var y = nb.getBoundingClientRect().top + window.pageYOffset - 150;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  }, true);
+  function marca(b) {
+    fil.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    fil.scrollTo({ left: b.offsetLeft - (fil.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
   }
-  fil.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && mq.matches) b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); });
-  /* botão "Próxima categoria" embaixo de cada fileira, para a pessoa descobrir as outras categorias */
-  var chips = [].slice.call(fil.querySelectorAll('button[data-n]:not([data-n="todos"])'));
-  chips.forEach(function (c, i) {
-    var nb = document.querySelector('.nb[data-n="' + c.dataset.n + '"]'); if (!nb) return;
-    var prox = chips[(i + 1) % chips.length];
-    var btn = document.createElement('button');
-    btn.type = 'button'; btn.className = 'nb-prox';
-    btn.innerHTML = '<small>Próxima categoria</small><b>' + prox.textContent + ' <span aria-hidden="true">→</span></b>';
-    btn.addEventListener('click', function () {
-      prox.click();
-      document.getElementById('trabalhos').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-    nb.appendChild(btn);
-    if (typeof LANG !== 'undefined' && LANG === 'en' && typeof traduz === 'function') traduz(btn);
-  });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting || !mq.matches) return;
+        var b = fil.querySelector('button[data-n="' + en.target.dataset.n + '"]'); if (b) marca(b);
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    gal.querySelectorAll('.nb').forEach(function (n) { io.observe(n); });
+  }
   if (mq.addEventListener) mq.addEventListener('change', ajusta); ajusta();
 })();
 
