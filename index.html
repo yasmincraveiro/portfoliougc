@@ -504,6 +504,15 @@ section{padding:56px 0}
 #sobre h2{margin-bottom:22px}
 .sec-marcas{padding-top:14px}
 </style>
+<style id="nb-prox">
+.nb-prox{display:none}
+@media (max-width:900px){
+ .nb-prox{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:18px 0 0;width:100%;text-align:left;padding:14px 18px;border:1.5px dashed var(--borda);border-radius:18px;background:var(--papel);color:var(--choc);font:inherit;cursor:pointer}
+ .nb-prox small{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--suave)}
+ .nb-prox b{font-family:'DM Serif Display',serif;font-weight:400;font-size:1.15rem;color:var(--vinho)}
+ .nb-prox b span{color:var(--rosa)}
+}
+</style>
 </head>
 <body>
 
@@ -1063,7 +1072,7 @@ var EN = {
  'views no reels':'reels views','views no TikTok':'TikTok views','Vídeo em destaque':'Featured video','Bem-estar & Autocuidado':'Wellness & Self-care','Beleza':'Beauty','UGC no TikTok':'UGC on TikTok',
  'Navegue pelos nichos. Cada linha é uma especialidade. Toque nas setas ou deslize pro lado pra ver mais.':'Browse the niches. Each row is a specialty. Tap the arrows or swipe sideways to see more.',
  'Filtrar trabalhos por nicho':'Filter work by niche','Todos':'All','Cabelo':'Hair','Maternidade':'Motherhood','Moda':'Fashion','Casa & E-commerce':'Home & E-commerce',
- 'Anterior':'Previous','Próximo':'Next','Vídeo anterior':'Previous video','Próximo vídeo':'Next video','Fechar':'Close','Pausar ou continuar o vídeo':'Pause or resume the video','Destaque':'Highlight','Vídeo':'Video',
+ 'Anterior':'Previous','Próxima categoria':'Next category','Próximo':'Next','Vídeo anterior':'Previous video','Próximo vídeo':'Next video','Fechar':'Close','Pausar ou continuar o vídeo':'Pause or resume the video','Destaque':'Highlight','Vídeo':'Video',
  'Liso Spa Hair · Experiência':'Liso Spa Hair · Experience','Circo dos Dinossauros · Experiência':'Circo dos Dinossauros · Experience',
  'Mais pedido':'Most requested','Criativos para tráfego':'Traffic creatives','Ads pra Meta, TikTok e YouTube feitos pra baixar seu CPA.':'Ads for Meta, TikTok and YouTube made to lower your CPA.',
  'UGC para':'UGC for','Vídeo de produto com cara de cliente real, pra sua loja vender todo dia.':'Product videos that look like a real customer, so your store sells every day.','Uso real':'Real use',
@@ -1166,6 +1175,21 @@ if (LANG === 'en') aplicaIdioma();
     if (!at || at.dataset.n === 'todos') { var p = fil.querySelector('button[data-n]:not([data-n="todos"])'); if (p) p.click(); }
   }
   fil.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && mq.matches) b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); });
+  /* botão "Próxima categoria" embaixo de cada fileira, para a pessoa descobrir as outras categorias */
+  var chips = [].slice.call(fil.querySelectorAll('button[data-n]:not([data-n="todos"])'));
+  chips.forEach(function (c, i) {
+    var nb = document.querySelector('.nb[data-n="' + c.dataset.n + '"]'); if (!nb) return;
+    var prox = chips[(i + 1) % chips.length];
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'nb-prox';
+    btn.innerHTML = '<small>Próxima categoria</small><b>' + prox.textContent + ' <span aria-hidden="true">→</span></b>';
+    btn.addEventListener('click', function () {
+      prox.click();
+      document.getElementById('trabalhos').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    nb.appendChild(btn);
+    if (typeof LANG !== 'undefined' && LANG === 'en' && typeof traduz === 'function') traduz(btn);
+  });
   if (mq.addEventListener) mq.addEventListener('change', ajusta); ajusta();
 })();
 
